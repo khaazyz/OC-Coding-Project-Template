@@ -1,7 +1,7 @@
-# SCRATCH.md – Temporäre Arbeitsnotizen
+# SCRATCH.md – Temporary Working Notes
 
-> Nicht Teil des dauerhaften Projektgedächtnisses. Nach Abschluss der Aufgabe leeren.
+> Not part of durable project memory. Clear after completing the task.
 
-## Aktuell
+## Current
 
-- Keine offenen Notizen.
+- No open notes.

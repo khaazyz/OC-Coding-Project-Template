@@ -1,33 +1,33 @@
-# ARCHITECTURE.md – <Projektname>
+# ARCHITECTURE.md – <Project name>
 
-## Aufbau der Anwendung
-<Überblick über Architektur und Datenflüsse.>
+## Application Structure
+<Overview of architecture and data flows.>
 
 ## Frontend / Backend
-<Falls vorhanden; sonst „nicht vorhanden“.>
+<If present; otherwise "not present".>
 
-## Wichtige Softwaremodule
-- `<Modul/Pfad>` – <Zweck>
+## Key Software Modules
+- `<module/path>` – <purpose>
 
-## Datenstrukturen
-- <Wichtige Typen/Modelle>
+## Data Structures
+- <key types/models>
 
-## Datenbanken / Persistenz
-<Falls vorhanden; sonst „nicht vorhanden“.>
+## Databases / Persistence
+<If present; otherwise "not present".>
 
-## APIs und Schnittstellen
-- <Schnittstelle/Endpunkt> – <Zweck, Eingaben/Ausgaben>
+## APIs and Interfaces
+- <interface/endpoint> – <purpose, inputs/outputs>
 
-## Authentifizierung und Sicherheit
-<Mechanismen, falls vorhanden.>
+## Authentication and Security
+<Mechanisms, if present.>
 
-## Externe Abhängigkeiten
-- <Dienst/Bibliothek> – <Zweck, Risiko>
+## External Dependencies
+- <service/library> – <purpose, risk>
 
-## Zusammenhänge zwischen Komponenten
-<Beschreibung oder Skizze in Textform.>
+## Relationships Between Components
+<Description or text sketch.>
 
-## Kritische Funktionen und Abhängigkeiten
-- <Kritischer Pfad> – <Warum kritisch>
+## Critical Functions and Dependencies
+- <critical path> – <why critical>
 
-_Stand: <YYYY-MM-DD>_
+_Last updated: <YYYY-MM-DD>_

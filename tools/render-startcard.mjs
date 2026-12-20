@@ -93,7 +93,7 @@ if (existing !== null) {
     next = existing.replace(/\s*$/, "") + "\n\n" + tpl;
   }
 }
-if (action === "unchanged" && !args.existing) { console.log("Keine Änderung: " + target); process.exit(0); }
+if (action === "unchanged" && !args.existing) { console.log("No change: " + target); process.exit(0); }
 if (args.dryRun) {
   console.log("Dry-Run: " + action + " -> " + target + " (version " + version + ", core " + coreSha.slice(0, 12) + ")");
   process.exit(0);
@@ -109,4 +109,4 @@ if (existing !== null && !args.existing && fs.existsSync(target)) {
   console.log("Backup: " + bak);
 }
 writeAtomic(target, next);
-console.log("Startkarte geschrieben (" + action + "): " + target);
+console.log("Start card written (" + action + "): " + target);

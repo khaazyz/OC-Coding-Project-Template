@@ -1,33 +1,33 @@
-# DEPLOYMENT.md – <Projektname>
+# DEPLOYMENT.md – <Project name>
 
 ## Build
-- **System:** <Entwicklungssystem>
-- **Befehl/Schritte:** `<Befehl oder n/a>`
-- **Artefakte:** <...>
+- **System:** <development system>
+- **Command/steps:** `<command or n/a>`
+- **Artifacts:** <...>
 
-## Versionierung
-- **Schema:** <z. B. SemVer oder n/a>
-- **Version setzen in:** <Dateien>
+## Versioning
+- **Scheme:** <e.g. SemVer or n/a>
+- **Version set in:** <files>
 
-## Release / Update-Prozess
-1. <Schritt>
-2. <Schritt>
+## Release / Update Process
+1. <step>
+2. <step>
 
-- **Manuell oder automatisiert:** <...>
-- **Freigabe erforderlich:** <ja/nein>
-- **Zielumgebung:** <Hosting/Server oder „lokal/nicht vorhanden“>
+- **Manual or automated:** <...>
+- **Approval required:** <yes/no>
+- **Target environment:** <hosting/server or "local/not present">
 
-## Prüfung einer neuen Version
-- <Tests / Checks>
+## Verifying a New Version
+- <tests/checks>
 
-## Bekannte Deployment-Probleme
+## Known Deployment Problems
 - <...>
 
-## Wiederherstellung bei fehlerhaftem Update
-1. <Schritt>
-2. <Schritt>
+## Recovery After a Failed Update
+1. <step>
+2. <step>
 
-## Sicherungen
-- **Ort:** <...>
-- **Verfahren:** <...>
-- **Aufbewahrung:** <...>
+## Backups
+- **Location:** <...>
+- **Method:** <...>
+- **Retention:** <...>

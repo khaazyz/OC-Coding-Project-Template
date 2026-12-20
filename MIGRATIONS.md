@@ -1,127 +1,124 @@
-# MIGRATIONS.md – Vorlagen-Updates für bestehende Projekte
+# MIGRATIONS.md – Template Updates for Existing Projects
 
-Diese Datei beschreibt, wie ein bestehendes Projekt von einer Vorlagenversion auf die nächste kommt.
+This file describes how an existing project moves from one template version to the next.
 
-**Vorgehen bei jedem Update:**
+**Procedure for every update:**
 
-1. Zeitgestempelte Sicherung der betroffenen Projekt- und Workspace-Dateien erstellen.
-2. `template_version` in der Projekt-`AGENTS.md` mit der Zielversion vergleichen.
-3. Die passenden Schritte unten abarbeiten; bestehende Inhalte erhalten und nur ergänzen/mergen.
-4. `template_version` auf die Zielversion setzen.
-5. `node tools/check-memory.mjs --project <projektpfad> --workspace <workspace>` ausführen und Fehler beheben.
+1. Create a timestamped backup of affected project and workspace files.
+2. Compare `template_version` in project `AGENTS.md` with the target version.
+3. Execute the relevant steps below; preserve existing content, add/merge only.
+4. Set `template_version` to the target version.
+5. Run `node tools/check-memory.mjs --project <project-path> --workspace <workspace>` and fix FAIL items.
 
 ---
 
-## 1.0.0 → 1.1.0
+## 3.1.0 → 3.1.1
 
-- Einrichtungsprozess: Sicherung vor der ersten Schreibaktion, Konflikt-/Sonderfälle (nur Vorlagenverhalten, keine Projektdatei-Pflicht).
-- Keine Pflichtänderung an Projektdokumenten.
-
-## 1.1.0 → 1.2.0
-
-- `AGENTS.md`-Frontmatter: `docs_language` ergänzen.
-- `AGENTS.md`: Abschnitt „Bekannte Fallstricke“ ergänzen; Regel für IDs (`T-`, `B-`, `D-`) aufnehmen.
-- `TASKS.md`: ID-Konvention, Aufgaben-/Bug-IDs und Querverweise ergänzen; Definition of Done um ID-/Skill-Punkte erweitern.
-- `DECISIONS.md`: ADR-Regeln (`D-001`, `Betrifft`, `Abgelöst durch`, Status `superseded`) ergänzen.
-- `TASKS-ARCHIVE.md`: Aufgaben-ID im Eintrag ergänzen.
-- Kontext-Checkpoints in `MASTER-PROMPT.md` übernommen (kein Projektdokument nötig).
-
-## 1.2.0 → 1.3.0
-
-- `AGENTS.md`-Frontmatter ergänzen:
-  `subagents_mode`, `subagent_max_workers`, `subagent_max_readonly`, `subagent_max_depth`, `subagent_timeout_scout_s`, `subagent_timeout_reviewer_s`, `subagent_timeout_worker_s`, `subagent_timeout_tester_s`, `subagent_timeout_max_s`.
-- `AGENTS.md`: Abschnitt `## Subagenten` ergänzen.
-- Bei `version_control: none`: `subagents_mode` read-only oder Write-Worker seriell (max. 1) setzen.
-- `max_depth` = 1, kein Nesting.
-
-## 1.3.0 → 1.3.1
-
-- Nur README/Dokumentation (Agent-Anlage in OpenClaw). Keine Projektdatei-Änderung nötig.
-
-## 1.3.1 → 1.3.2
-
-- `AGENTS.md`: Abschnitt `## Skills` mit Tabelle (Skill, Quelle, Installiert am, Zweck) ergänzen.
-
-## 1.3.2 → 2.0.0
-
-- **Single Source of Truth:** Workspace-`AGENTS.md` auf die kompakte Startkarte gemäß `templates/workspace-AGENTS.md` umstellen. Ausführliche Projektregeln/Rollen aus Workspace-Dateien in die Projekt-`AGENTS.md` verschieben und im Workspace nur verweisen (nicht duplizieren). Bestehende Workspace-Anweisungen erhalten, Startkarte ergänzen.
-- **Projekt-`AGENTS.md`:** Startregeln um Sitzungsstart-Check ergänzen (Pfad, `setup_complete`, `last_memory_lint`, `template_version`).
-- **SCRATCH.md:** aus `templates/SCRATCH.md` als temporäre Arbeitsfläche anlegen.
-- **TASKS.md:** Checkpoint-Format ergänzen; falls nicht vorhanden, `T-001` „Projekt-Audit“ als offene Aufgabe anlegen (Build-/Test-Befehle verifizieren, Architektur mit tatsächlichen Pfaden/Modulen füllen).
-- **Prüfskript:** `tools/check-memory.mjs` aus dem neuen Paket übernehmen und ausführen; gemeldete FAIL-Punkte beheben, WARN-Punkte dokumentieren.
-- **MASTER-PROMPT/SETUP-WIZARD:** auf 2.0.0 übernehmen (Aufwandsklassen, Definition of Ready, Checkpoint-Schema, Lessons-Learned-Loop, Scratch-Bereich, Projekt-Audit, ein Agent pro Projekt).
-- `template_version` auf `2.0.0` setzen.
-
-## 2.0.0 → 2.1.0
-
-- `AGENTS.md`-Frontmatter ergänzen:
-  `learning_loop: true`, `learning_skill_mode: "auto"`, `learning_review_mode: "propose"`, `learning_review_interval: "weekly"`.
-- `AGENTS.md`: Abschnitt `## Lernschleife` ergänzen (Ablage-Matrix, Regeln, Verweis auf Phase G).
-- `TASKS.md`: Definition of Done um den Lernschritt (Phase G) erweitern.
-- `MASTER-PROMPT.md`/`SETUP-WIZARD.md` auf 2.1.0 übernehmen (Phase G, Retrieval in Phase A, Learning-Review im Memory-Lint, Wizard-Block 4b).
-- `tools/check-memory.mjs` aktualisieren und ausführen; FAIL-Punkte beheben.
-- `template_version` auf `2.1.0` setzen.
-
-## 2.1.0 → 2.2.0
-
-- **Neue Agenten/Workspaces:** Die von OpenClaw angelegte Standard-`BOOTSTRAP.md` kann unverändert bleiben; sie wird nicht ausgeführt und am Ende des Onboardings von `SETUP-WIZARD.md` gelöscht.
-- **Bereits eingerichtete Agenten (`setup_complete: true`):** übrig gebliebene `BOOTSTRAP.md` im Workspace entfernen.
-- `SETUP-WIZARD.md`/`README.md` auf 2.2.0 übernehmen: Persona-Block 5 um Theme/Emoji/Avatar und `openclaw agents set-identity` erweitert; Schritt 9a entfernt `BOOTSTRAP.md` nach erfolgreicher Validierung.
-- `tools/check-memory.mjs` aktualisieren und ausführen.
-- `template_version` auf `2.2.0` setzen.
-
-## 2.2.0 → 2.2.1
-
-- **Onboarding vereinfacht:** Falls in 2.2.0 die Standard-`BOOTSTRAP.md` durch `templates/BOOTSTRAP.md` ersetzt wurde, die eigene Datei entfernen; die Standard-`BOOTSTRAP.md` kann unverändert belassen oder (wenn das Onboarding bereits abgeschlossen ist) gelöscht werden. `templates/BOOTSTRAP.md` entfällt.
-- `SETUP-WIZARD.md`/`MASTER-PROMPT.md`/`templates/workspace-AGENTS.md`/`README.md` auf 2.2.1 übernehmen: Standard-`BOOTSTRAP.md` wird ignoriert und nach erfolgreichem Setup gelöscht.
-- `template_version` auf `2.2.1` setzen.
-
-## 2.2.1 → 2.3.0
-
-- `AGENTS.md`-Frontmatter ergänzen:
-  `research_enabled: true`, `research_default_depth: "brief"`, `research_report_dir: "research"`, `research_language: "de"`, `research_watch_interval: "off"`.
-- `AGENTS.md`: Abschnitt `## Recherche und Marktanalyse` ergänzen; Berichtsordner (Standard `research/`) anlegen.
-- `templates/RESEARCH-BRIEF.md` aus dem Paket übernehmen.
-- `MASTER-PROMPT.md`/`SETUP-WIZARD.md` auf 2.3.0 übernehmen (Abschnitt „Recherche und Marktanalyse“, Wizard-Block 4c).
-- `tools/check-memory.mjs` aktualisieren und ausführen; FAIL-Punkte beheben.
-- `template_version` auf `2.3.0` setzen.
-
-## 2.3.0 → 3.0.0
-
-- **Modularisierung:** `CORE-RULES.md`, `references/` (WORKFLOW, INFRASTRUCTURE-SECURITY, MEMORY-OPERATIONS, SUBAGENTS, LEARNING, RESEARCH, SECURITY-HARDENING) übernehmen; `MASTER-PROMPT.md` ist jetzt kompakter Core-Hub.
-- **Startkarte/Betriebskern:** Workspace-`AGENTS.md` mit `CORE-RULES`-Kern, Ladereihenfolge, Recovery-Protokoll und Sitzungsstart-Check neu rendern (`node tools/render-startcard.mjs --project <projektpfad> --workspace <workspace> --force`).
-- **Linter:** `tools/check-memory.mjs` durch strikte Version ersetzen (YAML, Schema, SemVer, Datum, Pfadidentität, Limits, Secrets, Staging `--files-dir`); `node tools/check-memory.mjs --project <projektpfad> --workspace <workspace>` ausführen und FAIL beheben.
-- **Sicherung/Setup:** `tools/backup.mjs` nutzen (Manifest, Verify, Restore-Test); Wizard-Schritte für Staging/atomaren Commit und BOOTSTRAP-Sicherung übernehmen; `tools/render-startcard.mjs` und `tools/audit-runtime.mjs` aus dem Paket übernehmen.
-- **Tests:** `tests/run-tests.mjs` übernehmen und ausführen.
-- **Projektdateien:** Abschnitt „Startregeln“ in Projekt-`AGENTS.md` ggf. um Startkarten-/Recovery-Hinweis ergänzen; keine weiteren Felder nötig.
-- `template_version` auf `3.0.0` setzen.
-
-## 3.0.0 → 3.0.1
-
-- Tools aktualisieren: `tools/check-memory.mjs`, `tools/backup.mjs`, `tools/audit-runtime.mjs`, `tools/render-startcard.mjs`, neu `tools/setup-commit.mjs` und `tools/lib/common.mjs`; `tests/run-tests.mjs` übernehmen/ausführen.
-- Startkarte neu rendern (`node tools/render-startcard.mjs --project <projektpfad> --workspace <workspace> --force`); sie enthält nun den generierten `CORE-RULES`-Block mit `core_sha256`.
-- Optional neue Frontmatter-Felder in `AGENTS.md` ergänzen: `openclaw_version`, `compatibility_checked_at`, `last_learning_review`, `last_research_watch`.
-- `SCRATCH.md` anlegen, falls noch nicht vorhanden (wird vom Linter erwartet).
-- Wizard/Doku aus dem Paket übernehmen; `template_version` auf `3.0.1` setzen.
-- `node tools/check-memory.mjs --project <projektpfad> --workspace <workspace>` und `node tools/audit-runtime.mjs --agent <agent-id>` ausführen; FAIL beheben, UNVERIFIED/WARN bewerten.
-
-## 3.0.1 → 3.0.2
-
-- Tools aus dem Paket übernehmen: `render-startcard.mjs` (Greenfield `--project-agents`, `--existing`), `setup-commit.mjs` (Dry-Run/Lock/Backup-Abdeckung/Workspace-Status), `check-memory.mjs` (Kernblock-Inhalt, ID-Metadaten), `audit-runtime.mjs` (Wildcards, `agents.list`, `--strict`), `backup.mjs` (`--pre-setup`-Fehlerfälle) und `tests/run-tests.mjs`.
-- `template_version` auf `3.0.2` setzen; Startkarte ggf. neu rendern.
-- `node tests/run-tests.mjs` und `node tools/check-memory.mjs --project <projektpfad> --workspace <workspace>` ausführen.
+- Use new templates `CHANGE.md`/`RELEASES.md` with `Unreleased`/`unpublished` instead of 1.0.0; do not overwrite existing release history.
+- Add optional frontmatter fields: `app_version`, `versioning_scheme`, `last_release`, `release_channel`; align with `CHANGE.md`/`RELEASES.md` and `package.json` if present.
+- Take over `tools/backup.mjs` and `tools/check-memory.mjs` from 3.1.1 (release files in backup, full release-history validation).
+- Update `SETUP-WIZARD.md`/`README.md`/`references/`; set `template_version` to `3.1.1`.
+- Run `node tests/run-tests.mjs`.
 
 ## 3.0.2 → 3.1.0
 
-- Neue Projektgedächtnisdateien aus `templates/CHANGE.md` und `templates/RELEASES.md` im Projektordner anlegen (bestehende Inhalte nicht überschreiben; bestehende App-Historie ggf. übertragen).
-- `AGENTS.md` Projektgedächtnis-Liste und Release-Regel ergänzen; `SETUP-WIZARD.md`/`README.md`/`tools/check-memory.mjs` auf 3.1.0 übernehmen.
-- `example/` regenerieren; `template_version` auf `3.1.0` setzen.
-- `node tests/run-tests.mjs` und `node tools/check-memory.mjs --project <projektpfad> --workspace <workspace>` ausführen.
+- Create new project memory files from `templates/CHANGE.md` and `templates/RELEASES.md` in the project folder (do not overwrite existing content; migrate existing app history if any).
+- Add release history files and release rule to `AGENTS.md`; update `SETUP-WIZARD.md`/`README.md`/`tools/check-memory.mjs` to 3.1.0.
+- Regenerate `example/`; set `template_version` to `3.1.0`.
+- Run `node tests/run-tests.mjs` and `node tools/check-memory.mjs --project <project-path> --workspace <workspace>`.
 
-## 3.1.0 → 3.1.1
+## 3.0.1 → 3.0.2
 
-- Neue Templates `CHANGE.md`/`RELEASES.md` mit `Unreleased`/`unpublished` statt 1.0.0 verwenden; bestehende Release-Historie nicht überschreiben.
-- Optionale Frontmatter-Felder ergänzen: `app_version`, `versioning_scheme`, `last_release`, `release_channel`; mit `CHANGE.md`/`RELEASES.md` und ggf. `package.json` abgleichen.
-- `tools/backup.mjs` und `tools/check-memory.mjs` auf 3.1.1 übernehmen (Release-Dateien im Backup, vollständige Versionshistorien-Prüfung).
-- `SETUP-WIZARD.md`/`README.md`/`references/` aktualisieren; `template_version` auf `3.1.1` setzen.
-- `node tests/run-tests.mjs` ausführen.
+- Take over tool updates: `tools/render-startcard.mjs` (greenfield `--project-agents`, `--existing`), `tools/setup-commit.mjs` (dry-run/lock/backup coverage/workspace status), `tools/check-memory.mjs` (core block content, ID metadata), `tools/audit-runtime.mjs` (wildcards, `agents.list`, `--strict`), `tools/backup.mjs` (`--pre-setup` error cases), and `tests/run-tests.mjs`.
+- Set `template_version` to `3.0.2`; regenerate start card if needed.
+- Run `node tests/run-tests.mjs` and `node tools/check-memory.mjs --project <project-path> --workspace <workspace>`.
+
+## 3.0.0 → 3.0.1
+
+- Update tools: `tools/check-memory.mjs`, `tools/backup.mjs`, `tools/audit-runtime.mjs`, `tools/render-startcard.mjs`, new `tools/setup-commit.mjs` and `tools/lib/common.mjs`; take over/run `tests/run-tests.mjs`.
+- Re-render start card (`node tools/render-startcard.mjs --project <project-path> --workspace <workspace> --force`); it now contains the generated `CORE-RULES` block with `core_sha256`.
+- Optionally add new frontmatter fields in `AGENTS.md`: `openclaw_version`, `compatibility_checked_at`, `last_learning_review`, `last_research_watch`.
+- Create `SCRATCH.md` if missing (expected by linter).
+- Update wizard/docs from package; set `template_version` to `3.0.1`.
+- Run `node tools/check-memory.mjs --project <project-path> --workspace <workspace>` and `node tools/audit-runtime.mjs --agent <agent-id>`; fix FAIL, assess UNVERIFIED/WARN.
+
+## 2.3.0 → 3.0.0
+
+- **Modularization:** take over `CORE-RULES.md` and `references/` (WORKFLOW, INFRASTRUCTURE-SECURITY, MEMORY-OPERATIONS, SUBAGENTS, LEARNING, RESEARCH, SECURITY-HARDENING); `MASTER-PROMPT.md` is now a compact core hub.
+- **Start card/operating core:** re-render workspace `AGENTS.md` with `CORE-RULES` core, read order, recovery protocol, and session-start check (`node tools/render-startcard.mjs --project <project-path> --workspace <workspace> --force`).
+- **Linter:** replace `tools/check-memory.mjs` with strict version (YAML, schema, SemVer, dates, path identity, limits, secrets, staging `--files-dir`); run and fix FAIL.
+- **Backup/setup:** use `tools/backup.mjs` (manifest, verify, restore test); take over wizard steps for staging/atomic commit and BOOTSTRAP backup; take over `tools/render-startcard.mjs` and `tools/audit-runtime.mjs`.
+- **Tests:** take over and run `tests/run-tests.mjs`.
+- **Project files:** optionally add start-card/recovery note to "Start Rules" in project `AGENTS.md`; no further fields required.
+- Set `template_version` to `3.0.0`.
+
+## 2.2.1 → 2.3.0
+
+- Add frontmatter: `research_enabled: true`, `research_default_depth: "brief"`, `research_report_dir: "research"`, `research_language: "en"`, `research_watch_interval: "off"`.
+- Add section `## Research and Market Analysis` to `AGENTS.md`; create report folder (default `research/`).
+- Take over `templates/RESEARCH-BRIEF.md`.
+- Take over `MASTER-PROMPT.md`/`SETUP-WIZARD.md` 2.3.0 (research section, wizard block 4c).
+- Update `tools/check-memory.mjs` and run; fix FAIL.
+- Set `template_version` to `2.3.0`.
+
+## 2.2.0 → 2.2.1
+
+- **Onboarding simplified:** if 2.2.0 replaced the default `BOOTSTRAP.md` with `templates/BOOTSTRAP.md`, remove the custom file; the default `BOOTSTRAP.md` may be left unchanged or (if onboarding is complete) deleted. `templates/BOOTSTRAP.md` is removed.
+- Take over `SETUP-WIZARD.md`/`MASTER-PROMPT.md`/`templates/workspace-AGENTS.md`/`README.md` 2.2.1: default `BOOTSTRAP.md` is ignored and deleted after successful setup.
+- Set `template_version` to `2.2.1`.
+
+## 2.1.0 → 2.2.0
+
+- **New agents/workspaces:** the default `BOOTSTRAP.md` can remain unchanged; it is not executed and is deleted by `SETUP-WIZARD.md` at the end of onboarding.
+- **Already configured agents (`setup_complete: true`):** remove leftover `BOOTSTRAP.md` in workspace.
+- Take over `SETUP-WIZARD.md`/`README.md` 2.2.0: persona block 5 extended with theme/emoji/avatar and `openclaw agents set-identity`; step 9a removes `BOOTSTRAP.md` after successful validation.
+- Update `tools/check-memory.mjs` and run.
+- Set `template_version` to `2.2.0`.
+
+## 2.0.0 → 2.1.0
+
+- Add frontmatter: `learning_loop: true`, `learning_skill_mode: "auto"`, `learning_review_mode: "propose"`, `learning_review_interval: "weekly"`.
+- Add section `## Learning Loop` to `AGENTS.md` (storage matrix, rules, reference to Phase G).
+- Extend `TASKS.md` Definition of Done with learning step (Phase G).
+- Take over `MASTER-PROMPT.md`/`SETUP-WIZARD.md` 2.1.0 (Phase G, retrieval in Phase A, learning review in memory lint, wizard block 4b).
+- Update `tools/check-memory.mjs` and run; fix FAIL.
+- Set `template_version` to `2.1.0`.
+
+## 1.3.2 → 2.0.0
+
+- **Single source of truth:** convert workspace `AGENTS.md` to the compact start card per `templates/workspace-AGENTS.md`. Move detailed project rules/roles from workspace files into project `AGENTS.md` and only reference them from workspace (no duplication). Preserve existing workspace instructions, add start card.
+- **Project `AGENTS.md`:** extend start rules with session-start check (path, `setup_complete`, `last_memory_lint`, `template_version`).
+- **SCRATCH.md:** create from `templates/SCRATCH.md` as temporary workspace.
+- **TASKS.md:** add checkpoint format; if missing, create `T-001` "Project Audit" as open task (verify build/test commands, fill architecture with real paths/modules).
+- **Validator:** take over `tools/check-memory.mjs` from new package and run; fix FAIL, document WARN.
+- **MASTER-PROMPT/SETUP-WIZARD:** take over 2.0.0 (effort classes, Definition of Ready, checkpoint schema, lessons-learned loop, scratch area, project audit, one agent per project).
+- Set `template_version` to `2.0.0`.
+
+## 1.3.1 → 1.3.2
+
+- Add section `## Skills` with table (skill, source, installed on, purpose) to `AGENTS.md`.
+
+## 1.3.0 → 1.3.1
+
+- Documentation only (agent creation in OpenClaw). No project file changes needed.
+
+## 1.2.0 → 1.3.0
+
+- Add frontmatter fields: `subagents_mode`, `subagent_max_workers`, `subagent_max_readonly`, `subagent_max_depth`, `subagent_timeout_scout_s`, `subagent_timeout_reviewer_s`, `subagent_timeout_worker_s`, `subagent_timeout_tester_s`, `subagent_timeout_max_s`.
+- Add section `## Subagents` to `AGENTS.md`.
+- With `version_control: none`: set `subagents_mode` read-only or write workers serial (max 1).
+- `max_depth` = 1, no nesting.
+
+## 1.1.0 → 1.2.0
+
+- `AGENTS.md` frontmatter: add `docs_language`.
+- `AGENTS.md`: add section "Known Pitfalls"; add ID rule (`T-`, `B-`, `D-`).
+- `TASKS.md`: add ID convention, task/bug IDs and cross-references; extend DoD with ID/skill points.
+- `DECISIONS.md`: add ADR rules (`D-001`, `Affects`, `Superseded by`, status `superseded`).
+- `TASKS-ARCHIVE.md`: add task ID to entries.
+- Context checkpoints adopted in `MASTER-PROMPT.md` (no project document needed).
+
+## 1.0.0 → 1.1.0
+
+- Setup process: backup before first write, conflict/special cases (template behavior only, no project file requirement).
+- No mandatory change to project documents.

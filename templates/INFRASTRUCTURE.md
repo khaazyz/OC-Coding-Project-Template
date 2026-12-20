@@ -1,33 +1,33 @@
-# INFRASTRUCTURE.md – <Projektname>
+# INFRASTRUCTURE.md – <Project name>
 
-Keine Passwörter, privaten Schlüssel oder Zugangstokens speichern.
+Do not store passwords, private keys, or access tokens.
 
-## Systeme und Rollen
+## Systems and Roles
 
-### <Rollenname, z. B. Entwicklungssystem>
-- **Rolle/Zweck:** <...>
-- **System/OS/Plattform:** <...>
-- **Erreichbarkeit/Verbindungsweg:** <...>
-- **Projektpfad/relevante Verzeichnisse:** <...>
-- **Relevante lokale Dienste:** <...>
-- **Webserver/Hosting/Updatebereitstellung:** <... oder „nicht vorhanden“>
-- **Erlaubte Aufgaben:** <...>
-- **Verbotene/eingeschränkte Aufgaben:** <...>
-- **Testmöglichkeiten/Werkzeuge:** <... oder „nicht zutreffend“>
-- **Zuletzt verifiziert:** <YYYY-MM-DD>
+### <role name, e.g. development system>
+- **Role/purpose:** <...>
+- **System/OS/platform:** <...>
+- **Reachability/connection path:** <...>
+- **Project path/relevant directories:** <...>
+- **Relevant local services:** <...>
+- **Web server/hosting/update delivery:** <... or "not present">
+- **Allowed tasks:** <...>
+- **Forbidden/restricted tasks:** <...>
+- **Test options/tools:** <... or "not applicable">
+- **Last verified:** <YYYY-MM-DD>
 
-### <weitere Systeme nach Bedarf>
+### <additional systems as needed>
 
-## Abläufe
+## Workflows
 
 ### Tests
-<Wie und wo getestet wird.>
+<How and where testing is done.>
 
 ### Builds
-<Wie Builds erstellt werden.>
+<How builds are created.>
 
-### Bereitstellung
-<Wie und wohin bereitgestellt wird; Freigaben.>
+### Deployment
+<How and where deployment happens; approvals.>
 
-## Netzwerk und Zugänge
-<Verbindungswege ohne Geheimnisse.>
+## Network and Access
+<Connection paths without secrets.>

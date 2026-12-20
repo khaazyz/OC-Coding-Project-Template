@@ -1,29 +1,29 @@
-# PROJECT.md – Notizbuch-CLI
+# PROJECT.md – Notebook CLI
 
-## Projektname
-Notizbuch-CLI
+## Project Name
+Notebook CLI
 
-## Projektziel
-Lokale Markdown-Notizen schnell über die Kommandozeile verwalten.
+## Goal
+Manage local Markdown notes quickly from the command line.
 
-## Beschreibung der App
-Ein schlankes CLI für Suchen, Anlegen und Archivieren lokaler Notizen.
+## Product Description
+A lightweight CLI for creating, searching, and archiving local notes.
 
-## Aktueller Funktionsumfang
-- Notiz anlegen, suchen, archivieren
-- Export als Markdown
+## Current Feature Set
+- Create, search, and archive notes
+- Export as Markdown
 
-## Verwendete Technologien
+## Technologies Used
 - TypeScript, Node.js, npm
 
-## Relevante Komponenten
-- CLI-Parser, Notizspeicher, Exporter
+## Relevant Components
+- CLI parser, note store, exporter
 
-## Aktueller Entwicklungsstand
-MVP fertig; Tests vorhanden.
+## Current Status
+MVP complete; tests present.
 
-## Bekannte technische Einschränkungen
-- Keine Verschlüsselung lokaler Notizen.
+## Known Technical Limitations
+- Local notes are not encrypted.
 
-## Wesentliche offene Probleme
-- Keine.
+## Major Open Issues
+- None.

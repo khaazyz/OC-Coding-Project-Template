@@ -40,7 +40,7 @@ function makeFixture() {
   fs.mkdirSync(backup, { recursive: true });
   const agents = [
     "---",
-    "project: \"Testprojekt\"",
+    "project: \"TestProject\"",
     "project_path: \"" + project + "\"",
     "template_version: \"" + templateVersion + "\"",
     "setup_complete: true",
@@ -77,36 +77,36 @@ function makeFixture() {
     "approval_required: true",
     "last_memory_lint: \"" + today + "\"",
     "---",
-    "# AGENTS.md – Testprojekt",
+    "# AGENTS.md – TestProject",
     "",
-    "## Projekt",
-    "Testprojekt für den Linter mit ausreichend Inhalt und Struktur.",
+    "## Project",
+    "TestProject for the linter with sufficient content and structure.",
     "",
-    "## Systeme und Rollen",
-    "Entwicklungssystem: lokal. Testsysteme: keine.",
+    "## Systems and Roles",
+    "Development system: local. Test systems: none.",
     "",
-    "## Build und Test",
-    "Build- und Testbefehle sind hier dokumentiert (n/a für Fixture).",
+    "## Build and Test",
+    "Build and test commands are documented here (n/a for fixture).",
     "",
-    "## Arbeitsregeln",
-    "Quellcode nur auf dem Entwicklungssystem; keine Geheimnisse; Freigaben beachten; Kernregeln gelten.",
+    "## Working Rules",
+    "Source code only on the development system; no secrets; respect approvals; core rules apply.",
     "",
-    "## Startregeln",
-    "Startkarte, AGENTS.md und TASKS.md zuerst lesen; danach gezielt arbeiten.",
+    "## Start Rules",
+    "Read start card, AGENTS.md and TASKS.md first; then work in a targeted way.",
     ""
   ].join("\n");
   const files = {
     "AGENTS.md": agents,
-    "PROJECT.md": "# PROJECT.md – Testprojekt\n\n## Ziel\nZiel und Beschreibung des Testprojekts mit ausreichend Inhalt.\n\n## Technologien\nNode.js und Markdown für Tests.\n",
-    "ARCHITECTURE.md": "# ARCHITECTURE.md – Testprojekt\n\n## Module\nTestmodul A und Modul B mit klarer Verantwortung.\n\n## Datenfluss\nEingabe wird verarbeitet und ausgegeben.\n",
-    "INFRASTRUCTURE.md": "# INFRASTRUCTURE.md – Testprojekt\n\n## Systeme\n- **Zuletzt verifiziert:** " + today + "\n",
-    "TASKS.md": "# TASKS.md – Testprojekt\n\n## OFFENE AUFGABEN\n- [ ] T-001 – Projekt-Audit durchführen und Build-Befehle verifizieren.\n\n## BEKANNTE BUGS\nKeine bekannt.\n",
-    "DECISIONS.md": "# DECISIONS.md – Testprojekt\n\n## D-001 – Testentscheidung\n- **Datum:** " + today + "\n- **Status:** accepted\n- **Entscheidung:** Testentscheidung mit ausreichend Text für den Linter.\n",
-    "DEPLOYMENT.md": "# DEPLOYMENT.md – Testprojekt\n\n## Build\n- **Befehl:** n/a\n\n## Release\nManuell, keine Produktion.\n",
-    "TASKS-ARCHIVE.md": "# TASKS-ARCHIVE.md – Testprojekt\n\nArchiv ist derzeit leer.\n",
-    "SCRATCH.md": "# SCRATCH.md – Temporäre Arbeitsnotizen\n\nNur temporäre Notizen, nach Abschluss leeren.\n",
-    "CHANGE.md": "# CHANGE.md – Testprojekt\n\n## [1.0.0] – " + today + "\n\n### Added\n- Testfunktion.\n\n### Fixed\n- Kein Fehler.\n",
-    "RELEASES.md": "# RELEASES.md – Testprojekt\n\n## [1.0.0] – " + today + "\n\n- **Status:** deployed\n- **Build:** n/a\n- **Tests:** n/a, Exit 0\n- **Deployment:** Testumgebung\n- **Rollback:** n/a\n"
+    "PROJECT.md": "# PROJECT.md – TestProject\n\n## Goal\nGoal and description of the test project with sufficient content.\n\n## Technologies\nNode.js and Markdown for tests.\n",
+    "ARCHITECTURE.md": "# ARCHITECTURE.md – TestProject\n\n## Modules\nTest module A and module B with clear responsibilities.\n\n## Data flow\nInput is processed and output.\n",
+    "INFRASTRUCTURE.md": "# INFRASTRUCTURE.md – TestProject\n\n## Systems\n- **Last verified:** " + today + "\n",
+    "TASKS.md": "# TASKS.md – TestProject\n\n## OPEN TASKS\n- [ ] T-001 – Perform project audit and verify build commands.\n\n## KNOWN BUGS\nNone known.\n",
+    "DECISIONS.md": "# DECISIONS.md – TestProject\n\n## D-001 – Test decision\n- **Date:** " + today + "\n- **Status:** accepted\n- **Decision:** Test decision with sufficient text for the linter.\n",
+    "DEPLOYMENT.md": "# DEPLOYMENT.md – TestProject\n\n## Build\n- **Command:** n/a\n\n## Release\nManual, no production.\n",
+    "TASKS-ARCHIVE.md": "# TASKS-ARCHIVE.md – TestProject\n\nArchive is currently empty.\n",
+    "SCRATCH.md": "# SCRATCH.md – Temporary working notes\n\nTemporary notes only; clear after completion.\n",
+    "CHANGE.md": "# CHANGE.md – TestProject\n\n## [1.0.0] – " + today + "\n\n### Added\n- Test feature.\n\n### Fixed\n- No bug.\n",
+    "RELEASES.md": "# RELEASES.md – TestProject\n\n## [1.0.0] – " + today + "\n\n- **Status:** deployed\n- **Build:** n/a\n- **Tests:** n/a, exit 0\n- **Deployment:** test environment\n- **Rollback:** n/a\n"
   };
   for (const [name, content] of Object.entries(files)) fs.writeFileSync(path.join(project, name), content);
   const rr = run([renderTool, "--project", project, "--workspace", workspace, "--template", pkg, "--force"]);
@@ -143,8 +143,8 @@ function prepareStaging(fx, { renderExisting = true } = {}) {
 
 // Negative linter cases
 const negativeCases = [
-  ["invalid yaml syntax fails", fx => fx.agents.replace("project: \"Testprojekt\"", "project: \"Testprojekt\"\n: broken")],
-  ["duplicate frontmatter key fails", fx => fx.agents.replace("project: \"Testprojekt\"", "project: \"Testprojekt\"\nproject: \"Other\"")],
+  ["invalid yaml syntax fails", fx => fx.agents.replace("project: \"TestProject\"", "project: \"TestProject\"\n: broken")],
+  ["duplicate frontmatter key fails", fx => fx.agents.replace("project: \"TestProject\"", "project: \"TestProject\"\nproject: \"Other\"")],
   ["invalid template_version fails", fx => fx.agents.replace("template_version: \"" + templateVersion + "\"", "template_version: \"abc\"")],
   ["four workers with zero readonly fails", fx => fx.agents.replace("subagent_max_workers: 2", "subagent_max_workers: 4").replace("subagent_max_readonly: 2", "subagent_max_readonly: 0")],
   ["three readonly fails", fx => fx.agents.replace("subagent_max_readonly: 2", "subagent_max_readonly: 3")],
@@ -154,7 +154,7 @@ const negativeCases = [
   ["invalid calendar setup_date fails", fx => fx.agents.replace("setup_date: \"" + today + "\"", "setup_date: \"2026-02-31\"")],
   ["wrong existing project_path fails", fx => fx.agents.replace("project_path: \"" + fx.project + "\"", "project_path: \"" + fx.workspace + "\"")],
   ["unknown frontmatter key fails", fx => fx.agents.replace("approval_required: true", "approval_required: true\nunknown_key: value")],
-  ["frontmatter placeholder fails", fx => fx.agents.replace("project: \"Testprojekt\"", "project: \"<Projektname>\"")],
+  ["frontmatter placeholder fails", fx => fx.agents.replace("project: \"TestProject\"", "project: \"<ProjectName>\"")],
   ["research invalid depth fails", fx => fx.agents.replace("research_default_depth: \"brief\"", "research_default_depth: \"invalid\"")],
   ["invalid release version heading fails", fx => { const p = path.join(fx.project, "CHANGE.md"); fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("## [1.0.0]", "## [1.0]")); }],
   ["duplicate release version fails", fx => { fs.appendFileSync(path.join(fx.project, "CHANGE.md"), "\n## [1.0.0] – " + today + "\n\n### Added\n- Dup\n"); }],
@@ -164,12 +164,12 @@ const negativeCases = [
   ["package.json version mismatch fails", fx => { fs.writeFileSync(path.join(fx.project, "package.json"), JSON.stringify({ name: "x", version: "2.0.0" })); }],
   ["invalid yaml flow syntax fails", fx => fx.agents.replace("build_command: \"n/a\"", "build_command: [unterminated")],
   ["custom research dir secret is detected", fx => { fs.mkdirSync(path.join(fx.project, "market"), { recursive: true }); fs.writeFileSync(path.join(fx.project, "market", "report.md"), "# Report\nsk-abcdefghijklmnopqrstuvwxyz123456\n"); return fx.agents.replace("research_report_dir: \"research\"", "research_report_dir: \"market\""); }],
-  ["start card with keywords only fails", fx => { fs.writeFileSync(path.join(fx.workspace, "AGENTS.md"), "# AGENTS\nName: Testprojekt\nPfad: " + fx.project + "\nKernregeln CORE-RULES MASTER-PROMPT.md Sitzungsstart-Check\n"); }],
+  ["start card with keywords only fails", fx => { fs.writeFileSync(path.join(fx.workspace, "AGENTS.md"), "# AGENTS\nName: TestProject\nPath: " + fx.project + "\nCore rules CORE-RULES MASTER-PROMPT.md session-start check\n"); }],
   ["one-char file fails", fx => { fs.writeFileSync(path.join(fx.project, "PROJECT.md"), "x"); }],
   ["missing required file fails", fx => { fs.rmSync(path.join(fx.project, "DEPLOYMENT.md")); }],
   ["secret in research report fails", fx => { fs.writeFileSync(path.join(fx.project, "research", "report.md"), "# Report\nsk-abcdefghijklmnopqrstuvwxyz123456\n"); }],
   ["secret in workspace AGENTS fails", fx => { fs.appendFileSync(path.join(fx.workspace, "AGENTS.md"), "\napi_key=1234567890abcdef\n"); }],
-  ["workspace missing core rules fails", fx => { fs.writeFileSync(path.join(fx.workspace, "AGENTS.md"), "# Startkarte\n- Projektpfad: " + fx.project + "\n"); }]
+  ["workspace missing core rules fails", fx => { fs.writeFileSync(path.join(fx.workspace, "AGENTS.md"), "# Start card\n- Project path: " + fx.project + "\n"); }]
 ];
 for (const [name, mutate] of negativeCases) {
   const fx = makeFixture();
@@ -214,7 +214,7 @@ for (const [name, mutate] of negativeCases) {
   const fx = makeFixture();
   const r = run([renderTool, "--project", fx.project, "--workspace", fx.workspace, "--template", pkg, "--force"]);
   const out = fs.readFileSync(path.join(fx.workspace, "AGENTS.md"), "utf8");
-  check("render-startcard fills project name/path/version", r.code === 0 && out.includes("Testprojekt") && out.includes(fx.project) && out.includes(templateVersion), out.slice(0, 200));
+  check("render-startcard fills project name/path/version", r.code === 0 && out.includes("TestProject") && out.includes(fx.project) && out.includes(templateVersion), out.slice(0, 200));
   fs.rmSync(fx.root, { recursive: true, force: true });
 }
 
@@ -293,7 +293,7 @@ for (const [name, mutate] of negativeCases) {
 {
   const fx = makeFixture();
   const wf = path.join(fx.workspace, "AGENTS.md");
-  let wt = fs.readFileSync(wf, "utf8").replace("# CORE-RULES – Verbindlicher Betriebskern", "# CORE-RULES – TAMPERED");
+  let wt = fs.readFileSync(wf, "utf8").replace("# CORE-RULES – Binding Operating Core", "# CORE-RULES – TAMPERED");
   fs.writeFileSync(wf, wt);
   const r = runLinter(fx);
   check("linter rejects tampered CORE-RULES block despite preserved hash marker", r.code !== 0 && /Embedded CORE-RULES content does not match/.test(r.out), r.out.split("\n").filter(l => /FAIL/.test(l)).join(" | "));
@@ -399,8 +399,8 @@ for (const [name, mutate] of negativeCases) {
 }
 {
   const fx = makeFixture();
-  fs.writeFileSync(path.join(fx.project, "CHANGE.md"), "# CHANGE.md – Testprojekt\n\n## [Unreleased]\n\n### Added\n- Neu\n\n### Fixed\n- Fix\n");
-  fs.writeFileSync(path.join(fx.project, "RELEASES.md"), "# RELEASES.md – Testprojekt\n\n## [Unreleased]\n\n- **Status:** unpublished\n- **Build/Artefakt:** –\n- **Tests:** –\n- **Deployment:** –\n- **Rollback:** –\n");
+  fs.writeFileSync(path.join(fx.project, "CHANGE.md"), "# CHANGE.md – TestProject\n\n## [Unreleased]\n\n### Added\n- New\n\n### Fixed\n- Fix\n");
+  fs.writeFileSync(path.join(fx.project, "RELEASES.md"), "# RELEASES.md – TestProject\n\n## [Unreleased]\n\n- **Status:** unpublished\n- **Build/artifact:** –\n- **Tests:** –\n- **Deployment:** –\n- **Rollback:** –\n");
   const agentsNoApp = fx.agents.replace('app_version: "1.0.0"\n', "").replace('last_release: "' + today + '"\n', "");
   fs.writeFileSync(path.join(fx.project, "AGENTS.md"), agentsNoApp);
   const r = runLinter(fx);
@@ -415,13 +415,13 @@ for (const [name, mutate] of negativeCases) {
 }
 {
   const fx = makeFixture();
-  fs.writeFileSync(path.join(fx.workspace, "AGENTS.md"), "# Individuelle Workspace-Regeln\nCUSTOM-MIGRATION-RULE\n");
+  fs.writeFileSync(path.join(fx.workspace, "AGENTS.md"), "# Individual workspace rules\nCUSTOM-MIGRATION-RULE\n");
   const staging = path.join(fx.root, "staging-mig"); fs.mkdirSync(staging);
-  fs.writeFileSync(path.join(staging, "AGENTS.md"), fx.agents.replace('project: "Testprojekt"', 'project: "UmbenanntProjekt"'));
+  fs.writeFileSync(path.join(staging, "AGENTS.md"), fx.agents.replace('project: "TestProject"', 'project: "RenamedProject"'));
   const out = path.join(fx.root, "ws-mig", "AGENTS.md"); fs.mkdirSync(path.dirname(out), { recursive: true });
   const r = run([renderTool, "--project", fx.project, "--project-agents", path.join(staging, "AGENTS.md"), "--workspace", fx.workspace, "--existing", path.join(fx.workspace, "AGENTS.md"), "--out", out, "--template", pkg, "--force"]);
   const txt = fs.existsSync(out) ? fs.readFileSync(out, "utf8") : "";
-  check("wizard migration render keeps custom rules and uses new project name", r.code === 0 && txt.includes("CUSTOM-MIGRATION-RULE") && txt.includes("UmbenanntProjekt") && !txt.includes("**Name:** Testprojekt"), r.out.slice(0, 200));
+  check("wizard migration render keeps custom rules and uses new project name", r.code === 0 && txt.includes("CUSTOM-MIGRATION-RULE") && txt.includes("RenamedProject") && !txt.includes("**Name:** TestProject"), r.out.slice(0, 200));
   fs.rmSync(fx.root, { recursive: true, force: true });
 }
 
@@ -432,10 +432,10 @@ for (const [name, mutate] of negativeCases) {
     const m = t.match(/template_version[:\s"']*([0-9]+\.[0-9]+\.[0-9]+)/);
     return m ? m[1] : null;
   };
-  const readmeVer = (fs.readFileSync(path.join(pkg, "README.md"), "utf8").match(/Vorlagenversion:\*\*\s*([0-9.]+)/) || [])[1] || null;
+  const readmeVer = (fs.readFileSync(path.join(pkg, "README.md"), "utf8").match(/Template version:\*\*\s*([0-9.]+)/) || [])[1] || null;
   const versions = [ver("MASTER-PROMPT.md"), ver("SETUP-WIZARD.md"), ver("templates/AGENTS.md"), ver("example/AGENTS.md"), ver("example/project/AGENTS.md"), ver("templates/RESEARCH-BRIEF.md")];
   const exWs = fs.readFileSync(path.join(pkg, "example/workspace/AGENTS.md"), "utf8");
-  const exWsOk = exWs.includes("Vorlagenversion: " + templateVersion) && exWs.includes("version=" + templateVersion) && exWs.includes("OPENCLAW-START-CARD:START");
+  const exWsOk = exWs.includes("Template version: " + templateVersion) && exWs.includes("version=" + templateVersion) && exWs.includes("OPENCLAW-START-CARD:START");
   check("template versions consistent", versions.every(v => v === templateVersion) && readmeVer === templateVersion && exWsOk, JSON.stringify({ templateVersion, readmeVer, versions, exWsOk }));
   const required = ["CORE-RULES.md", "references/WORKFLOW.md", "references/INFRASTRUCTURE-SECURITY.md", "references/MEMORY-OPERATIONS.md", "references/SUBAGENTS.md", "references/LEARNING.md", "references/RESEARCH.md", "references/SECURITY-HARDENING.md", "templates/CHANGE.md", "templates/RELEASES.md", "tools/backup.mjs", "tools/render-startcard.mjs", "tools/audit-runtime.mjs", "tools/setup-commit.mjs", "tools/lib/common.mjs", "tests/run-tests.mjs"];
   const missing = required.filter(p => !fs.existsSync(path.join(pkg, p)));

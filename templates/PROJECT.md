@@ -1,31 +1,31 @@
-# PROJECT.md – <Projektname>
+# PROJECT.md – <Project name>
 
-## Projektname
-<Projektname>
+## Project Name
+<Project name>
 
-## Projektziel
-<Warum existiert das Projekt? Welches Problem löst es?>
+## Goal
+<Why does the project exist? Which problem does it solve?>
 
-## Beschreibung der App / des Projekts
-<Kurze Beschreibung des Produkts und seiner Zielgruppe.>
+## Product Description
+<Short description of the product and its target audience.>
 
-## Aktueller Funktionsumfang
+## Current Feature Set
 - <Feature 1>
 - <Feature 2>
 
-## Verwendete Technologien
-- Sprachen: <...>
-- Frameworks/Bibliotheken: <...>
-- Build/Tooling: <...>
+## Technologies Used
+- Languages: <...>
+- Frameworks/libraries: <...>
+- Build/tooling: <...>
 
-## Relevante Komponenten
-- <Komponente> – <Aufgabe>
+## Relevant Components
+- <component> – <purpose>
 
-## Aktueller Entwicklungsstand
-<Stand, laufende Arbeiten, Meilensteine.>
+## Current Status
+<Status, ongoing work, milestones.>
 
-## Bekannte technische Einschränkungen
+## Known Technical Limitations
 - <...>
 
-## Wesentliche offene Probleme
+## Major Open Issues
 - <...>

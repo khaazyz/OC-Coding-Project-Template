@@ -1,12 +1,12 @@
-# TASKS-ARCHIVE.md – <Projektname>
+# TASKS-ARCHIVE.md – <Project name>
 
-Archivierte abgeschlossene Aufgaben. Archivierung bedeutet nicht Löschung.
+Archived completed tasks. Archiving does not mean deletion.
 
 ## <YYYY-MM>
 
-### T-001 – <Aufgabentitel> – <YYYY-MM-DD>
-- **Was wurde umgesetzt:** <...>
-- **Geänderte Komponenten:** <...>
+### T-001 – <Task title> – <YYYY-MM-DD>
+- **What was implemented:** <...>
+- **Changed components:** <...>
 - **Tests:** <...>
-- **Bezug:** <D-/B-IDs oder „–“>
-- **Ergebnis:** <...>
+- **Reference:** <D-/B-IDs or "–">
+- **Result:** <...>

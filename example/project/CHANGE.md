@@ -1,18 +1,18 @@
-# CHANGE.md – Notizbuch-CLI
+# CHANGE.md – Notebook CLI
 
-Funktionsänderungen, Bugfixes und Verbesserungen zwischen Anwendungsversionen.
+Functional changes, bug fixes, and improvements between application versions.
 
 ## [Unreleased]
 
 ## [1.1.0] – 2026-02-10
 
 ### Added
-- Export als Markdown-Datei (`notizbuch export`).
+- Export as Markdown file (`notebook export`).
 
 ### Fixed
-- Suche ignoriert Groß-/Kleinschreibung nicht mehr fälschlich.
+- Search no longer mistakenly ignores case.
 
 ## [1.0.0] – 2026-01-15
 
 ### Added
-- Erste Version: Notizen anlegen, suchen und archivieren.
+- First version: create, search, and archive notes.

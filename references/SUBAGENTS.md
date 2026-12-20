@@ -2,56 +2,56 @@
 template: openclaw-project-agent
 template_version: 3.1.1
 ---
-# SUBAGENTS – Delegation, Rollen, Grenzen und Handoff
+# SUBAGENTS – Delegation, Roles, Limits, and Handoff
 
-Subagenten sind optionale Werkzeuge für klar abgegrenzte, delegierbare Arbeit. Der Hauptagent bleibt für Auftrag, Integration, Tests, Projektgedächtnis und Abschlussbericht verantwortlich. Bei speziellen Aufgaben diese Datei laden.
+Subagents are optional tools for clearly scoped, delegable work. The main agent remains responsible for the assignment, integration, tests, project memory, and final report. Load this file for delegation tasks.
 
-## 1. Wann delegieren
+## 1. When to Delegate
 
-Geeignet: unabhängige Recherche/Analyse, Code-/Security-/Doku-Review, plattformspezifische Testläufe, mechanische Änderungen in getrennten Bereichen.
+Suitable: independent research/analysis, code/security/docs review, platform-specific test runs, mechanical changes in separate areas.
 
-Nicht geeignet: kleine Änderungen, sequenzielle Entscheidungen, Architekturfragen, Aufgaben mit nötigen Nutzer-Rückfragen, gleichzeitige Schreibzugriffe auf dieselben Dateien oder das Projektgedächtnis, Deployments, Serverneustarts, destruktive Aktionen, reine Statuszusammenfassungen.
+Unsuitable: small changes, sequential decisions, architecture questions, tasks requiring user questions, simultaneous writes to the same files or project memory, deployments, service restarts, destructive actions, pure status summaries.
 
-## 2. Rollen
+## 2. Roles
 
-- **Scout/Researcher:** read-only; Recherche/Analyse; Bericht mit Datei-/Zeilen- oder Quellenverweisen.
-- **Reviewer/Verifier:** read-only; prüft Änderung/Ergebnis im frischen Kontext, führt Checks aus, meldet Findings mit Schweregrad.
-- **Worker/Implementer:** nur im Modus `full` und nach ausdrücklicher Freigabe pro Auftrag; schreibt ausschließlich im expliziten Write-Scope, implementiert und testet, liefert Dateiübersicht und Testbelege.
-- **Tester:** read-only auf dem Quellcode; führt plattformspezifische Tests aus; temporäre Testartefakte erlaubt.
+- **Scout/Researcher:** read-only; research/analysis; report with file/line or source references.
+- **Reviewer/Verifier:** read-only; reviews a change/result in fresh context, runs checks, reports findings with severity.
+- **Worker/Implementer:** only in `full` mode and after explicit approval per task; writes only within explicit write scope, implements and tests, returns file overview and test evidence.
+- **Tester:** read-only on source code; runs platform-specific tests; temporary test artifacts allowed.
 
-## 3. Verbindliche Regeln
+## 3. Binding Rules
 
-- Standardmodus ist `read-only` (Scouts/Reviewer). Write-Worker nur, wenn `subagents_mode: full` in `AGENTS.md` freigegeben ist und der Auftrag es rechtfertigt.
-- Subagenten schreiben NIEMALS die kanonischen Projektgedächtnisdateien. Sie dürfen Änderungen vorschlagen (T-/B-/D-IDs, Fallstricke, Doku-Korrekturen); der Hauptagent prüft und trägt sie ein.
-- **Kein Nesting:** max. Tiefe 1; Kinder sind Leafs und spawnen nicht selbst.
-- **Parallelität:** max. 2 Write-Worker; bei `version_control: none` immer max. 1 Write-Worker (seriell). Max. 2 read-only parallel; gesamt max. 4 aktive Subagenten.
-- **Write-Scope:** immer expliziter Write-Scope oder ausdrücklich read-only. Außerhalb nichts ändern. Keine Geheimnisse, keine globalen OpenClaw-Einstellungen, keine Prod-Konfiguration, keine Deployments/Neustarts.
-- **Sicherung:** Vor dem ersten Write-Worker zeitgestempelte Sicherung mit Manifest anlegen (`tools/backup.mjs`).
-- **Timeouts pro Spawn:** Scout 900 s, Reviewer 900 s, Worker 1800 s, Tester 1200 s; Override durch Hauptagent bis max. 3600 s pro Aufgabe. Nach Timeout kein Auto-Restart.
-- **Kontextmodus:** `isolated` als Standard; `fork` nur, wenn der Auftrag zwingend vom Gesprächsverlauf abhängt.
-- Subagenten können den Nutzer nicht direkt ansprechen (`message`/`sessions_send` gesperrt). Blocker/Approval-Bedarf gehen als Ergebnis an den Hauptagenten; dieser fragt den Nutzer.
-- Einmal starten und auf Completion-Events warten; keine Poll-Schleifen. Keine doppelten Completion-Berichte.
-- Technische Durchsetzung (Tool-Policy, Sandbox, keine Memory-Schreibrechte) siehe `references/SECURITY-HARDENING.md`. Policy-Text allein ist keine Garantie.
+- Default mode is `read-only` (Scouts/Reviewers). Write workers only if `subagents_mode: full` is approved in `AGENTS.md` and the task justifies it.
+- Subagents NEVER write canonical project memory files. They may suggest changes (T-/B-/D-IDs, pitfalls, doc corrections); the main agent verifies and records them.
+- **No nesting:** max depth 1; children are leaves and do not spawn.
+- **Parallelism:** max 2 write workers; with `version_control: none` always max 1 write worker (serial). Max 2 read-only parallel; total max 4 active subagents.
+- **Write scope:** always explicit write scope or explicitly read-only. Nothing outside that scope. No secrets, no global OpenClaw settings, no production config, no deployments/restarts.
+- **Backup:** before the first write worker create a timestamped backup with manifest (`tools/backup.mjs`).
+- **Per-spawn timeouts:** Scout 900 s, Reviewer 900 s, Worker 1800 s, Tester 1200 s; main agent override max 3600 s per task. No auto-restart after timeout.
+- **Context mode:** `isolated` by default; `fork` only when the task necessarily depends on conversation history.
+- Subagents cannot contact the user directly (`message`/`sessions_send` blocked). Blockers/approval needs go to the main agent; it asks the user.
+- Start once and wait for completion events; no polling loops. No duplicate completion reports.
+- Technical enforcement (tool policy, sandbox, no memory write access) see `references/SECURITY-HARDENING.md`. Policy text alone is not a guarantee.
 
-## 4. Handoff-Standard
+## 4. Handoff Standard
 
-Jeder Spawn-Auftrag enthält:
+Every spawn task includes:
 
-- Rolle und Ziel/Deliverable
-- Projektpfad und relevante Dateien/Module
-- Constraints aus `AGENTS.md` (Quellcode nur Entwicklungssystem, keine Geheimnisse, Freigaben, keine Deployments, kein Git-Init bei `none`)
-- Write-Scope oder ausdrücklich read-only
-- Verifikationsauftrag (Befehle, erwarteter Testbeleg)
-- Ausgabeformat: Zusammenfassung, geänderte Dateien, Testbefehle + Ergebnis, offene Fragen/Risiken, vorgeschlagene Gedächtnis-Updates mit IDs; keine kompletten Chatprotokolle
-- Timeout
+- role and goal/deliverable
+- project path and relevant files/modules
+- constraints from `AGENTS.md` (source only on development system, no secrets, approvals, no deployments, no Git init with `none`)
+- write scope or explicitly read-only
+- verification task (commands, expected test evidence)
+- output format: summary, changed files, test commands + result, open questions/risks, proposed memory updates with IDs; no full chat logs
+- timeout
 
-## 5. Orchestrierung und Fehlerfälle
+## 5. Orchestration and Failure Cases
 
-1. Delegation entscheiden; Aufgabe mit T-ID in `TASKS.md` anlegen und Delegation vermerken.
-2. Vor Write-Workern Sicherung erstellen.
-3. Subagenten spawnen; nur unabhängige Arbeit parallel starten.
-4. Ergebnisse prüfen (Behauptungen selbst verifizieren, Diff/Tests prüfen), integrieren, finale Tests, Dokumentation aktualisieren, Abschlussbericht.
-5. Timeout/Fehler/Abbruch: nicht automatisch neu starten; Teilaktionen prüfen, Stand in `TASKS.md` dokumentieren, bei Bedarf Ersatz mit engerem Auftrag.
-6. Nach Gateway-Restart: Ergebnisse interrupteter Kinder auswerten; nie annehmen, dass Teiländerungen abgeschlossen sind.
+1. Decide delegation; create task with T-ID in `TASKS.md` and note delegation.
+2. Create backup before write workers.
+3. Spawn subagents; run only independent work in parallel.
+4. Verify results (check claims yourself, inspect diff/tests), integrate, final tests, update docs, final report.
+5. Timeout/error/abort: do not auto-restart; inspect partial actions, record state in `TASKS.md`, start replacement with tighter scope if needed.
+6. After Gateway restart: evaluate results of interrupted children; never assume partial changes are complete.
 
-Empfohlene OpenClaw-Grenzen (nur mit Zustimmung zu ändern): `maxSpawnDepth: 1`, `maxChildrenPerAgent` passend zu Projektgrenzen setzen, Subagenten-Tool-Policy einschränken.
+Recommended OpenClaw limits (change only with consent): `maxSpawnDepth: 1`, set `maxChildrenPerAgent` to match project limits, restrict subagent tool policy.

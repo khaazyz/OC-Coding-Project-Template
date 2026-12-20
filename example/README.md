@@ -1,9 +1,9 @@
-# Beispielprojekt: Notizbuch-CLI
+# Example Project: Notebook CLI
 
-Dieser Ordner zeigt ein vollständig ausgefülltes Beispiel-Projektgedächtnis (Version 3.0.0) für ein fiktives CLI-Projekt.
+This folder shows a fully filled sample project memory (template version 3.1.1) for a fictional CLI project.
 
-- `project/` – die acht Projektgedächtnisdateien plus `SCRATCH.md`
-- `AGENTS.md` (eine Ebene höher) – Beispiel für eine Projekt-AGENTS.md
-- `workspace/AGENTS.md` – Beispiel für die automatisch geladene Startkarte
+- `project/` – all project memory files plus `SCRATCH.md`
+- `AGENTS.md` – sample project `AGENTS.md`
+- `workspace/AGENTS.md` – sample automatically loaded start card
 
-Hinweis: `project_path` und `backup_location` sind fiktive Beispielpfade. Für eine echte Prüfung mit `tools/check-memory.mjs` Projektpfad anpassen oder ein temporäres Testprojekt verwenden. Die automatisierten Tests unter `tests/run-tests.mjs` erzeugen eigene Fixtures.
+Note: `project_path` and `backup_location` are fictional example paths. For a real check with `tools/check-memory.mjs`, adjust the project path or use a temporary test project. Automated tests under `tests/run-tests.mjs` create their own fixtures.

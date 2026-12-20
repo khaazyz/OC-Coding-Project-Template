@@ -1,21 +1,21 @@
-# CHANGE.md – <Projektname>
+# CHANGE.md – <Project name>
 
-Funktionsänderungen, Bugfixes und Verbesserungen zwischen Anwendungsversionen.
+Functional changes, bug fixes, and improvements between application versions.
 
-**Konvention:** Keep-a-Changelog-Stil, neueste Version oben. Nutzerorientiert formulieren; technische Details (Build, Tests, Deployment, Rollback) stehen in `RELEASES.md` und werden nur verlinkt.
+**Convention:** Keep a Changelog style, newest version at the top. Write user-oriented entries; technical details (build, tests, deployment, rollback) belong in `RELEASES.md` and are only linked.
 
-Neue Projekte starten mit `Unreleased`. Beim ersten Release diesen Block in `## [x.y.z] – YYYY-MM-DD` umbenennen und oben einen neuen `## [Unreleased]`-Block anlegen.
+New projects start with `Unreleased`. For the first release, rename this block to `## [x.y.z] – YYYY-MM-DD` and add a new `## [Unreleased]` block above it.
 
 ## [Unreleased]
 
 ### Added
-- <Neue Funktionen>
+- <new features>
 
 ### Changed
-- <Änderungen>
+- <changes>
 
 ### Fixed
-- <Bugfixes>
+- <bug fixes>
 
 ### Security
-- <Sicherheitsrelevante Fixes>
+- <security fixes>

@@ -1,26 +1,26 @@
-# DEPLOYMENT.md – Notizbuch-CLI
+# DEPLOYMENT.md – Notebook CLI
 
 ## Build
-- **System:** lokales Entwicklungssystem
-- **Befehl:** `npm run build`
-- **Artefakte:** `dist/`
+- **System:** local development system
+- **Command:** `npm run build`
+- **Artifacts:** `dist/`
 
-## Versionierung
-- **Schema:** SemVer
+## Versioning
+- **Scheme:** SemVer
 
-## Release / Update-Prozess
-1. Tests ausführen
-2. Build erstellen
-3. Lokal installieren
+## Release / Update Process
+1. Run tests
+2. Create build
+3. Install locally
 
-## Prüfung einer neuen Version
+## Verifying a New Version
 - `npm test`
 
-## Wiederherstellung bei fehlerhaftem Update
-1. Backup zurückspielen
-2. Vorherige Version starten
+## Recovery After a Failed Update
+1. Restore backup
+2. Start previous version
 
-## Sicherungen
-- **Ort:** /Users/example/backups/notizbuch-cli
-- **Verfahren:** `node tools/backup.mjs` mit Manifest und Restore-Test
-- **Aufbewahrung:** keine automatische Löschung
+## Backups
+- **Location:** /Users/example/backups/notebook-cli
+- **Method:** `node tools/backup.mjs` with manifest and restore test
+- **Retention:** no automatic deletion

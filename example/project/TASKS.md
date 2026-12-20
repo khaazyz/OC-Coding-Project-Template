@@ -1,50 +1,50 @@
-# TASKS.md – Notizbuch-CLI
+# TASKS.md – Notebook CLI
 
-_Archiv abgeschlossener Aufgaben: `TASKS-ARCHIVE.md`_
+_Archive of completed tasks: `TASKS-ARCHIVE.md`_
 
-**ID-Konvention:** Aufgaben `T-001`, Bugs `B-001`, Entscheidungen `D-001`.
+**ID convention:** tasks `T-001`, bugs `B-001`, decisions `D-001`.
 
-## CHECKPOINT (bei längeren Aufgaben)
+## CHECKPOINT (for longer tasks)
 
-- **Ziel:** MVP stabilisieren
-- **Erledigt:** Basis-CLI
-- **Offen:** T-002 Export-Tests
-- **Nächster Schritt:** T-002
-- **Blocker:** keine
-- **Berührte Dateien:** src/cli.ts
+- **Goal:** stabilize MVP
+- **Done:** base CLI
+- **Open:** T-002 export tests
+- **Next step:** T-002
+- **Blocker:** none
+- **Files touched:** src/cli.ts
 
-## AKTUELLE AUFGABE
+## CURRENT TASK
 
 - **ID:** T-002
-- **Was wird bearbeitet:** Export-Tests
-- **Ziel:** Export abgesichert
-- **Bereits umgesetzt:** Grundgerüst
-- **Noch zu erledigen:** Tests ergänzen
+- **Working on:** export tests
+- **Goal:** export covered by tests
+- **Already implemented:** skeleton
+- **Remaining:** add tests
 
-## OFFENE AUFGABEN
+## OPEN TASKS
 
-- [ ] T-002 – Export-Tests ergänzen (Priorität: normal; blockiert durch: –; Bezug: –)
+- [ ] T-002 – Add export tests (priority: normal; blocked by: –; reference: –)
 
-## ABGESCHLOSSENE AUFGABEN
+## COMPLETED TASKS
 
-- Keine (T-001 ist in `TASKS-ARCHIVE.md` archiviert).
+- None (T-001 is archived in `TASKS-ARCHIVE.md`).
 
-## BEKANNTE BUGS
+## KNOWN BUGS
 
-| ID | Beschreibung | Betroffene Komponenten | Status | Bezug |
+| ID | Description | Affected components | Status | Reference |
 |---|---|---|---|---|
-| B-001 | Keine bekannt | – | geschlossen | – |
+| B-001 | None known | – | closed | – |
 
-## NÄCHSTE SCHRITTE
+## NEXT STEPS
 
-- T-002 umsetzen
+- Implement T-002
 
 ## Definition of Done
 
-- [ ] Änderung implementiert
-- [ ] Tests/Prüfungen belegt
-- [ ] Aufgaben-ID/Bezüge aktualisiert
-- [ ] Betroffene Projektgedächtnisdateien aktualisiert
-- [ ] Genutzte Skills dokumentiert
-- [ ] Lernschritt (Phase G) ausgeführt
-- [ ] Abschlussbericht mit Unterscheidung entwickelt / getestet / bereitgestellt
+- [ ] Change implemented
+- [ ] Tests/checks evidenced
+- [ ] Task ID/references updated
+- [ ] Affected project memory files updated
+- [ ] Skills used documented
+- [ ] Learning step (Phase G) executed
+- [ ] Final report distinguishes developed / tested / released

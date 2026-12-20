@@ -2,53 +2,53 @@
 template: openclaw-project-agent
 template_version: 3.1.1
 ---
-# LEARNING – Lernschleife und OpenClaw Self-Learning
+# LEARNING – Learning Loop and OpenClaw Self-Learning
 
-## 1. Phase G – Lernen
+## 1. Phase G – Learning
 
-Nach jedem nicht-trivialen Auftrag (auch nach Fehlschlägen/Abbruch) drei Fragen beantworten:
+After every non-trivial task (including failures/aborts) answer three questions:
 
-1. Was war überraschend oder wiederverwendbar (Technik, Befehl, Fix, Stolperstein)?
-2. War etwas in den Projektdateien falsch, veraltet oder unvollständig?
-3. Gehört das dauerhaft ins Projektgedächtnis oder nur nach `SCRATCH.md` (oder nirgendwohin)?
+1. What was surprising or reusable (technique, command, fix, pitfall)?
+2. Was anything in the project files wrong, outdated, or incomplete?
+3. Does this belong permanently in project memory or only in `SCRATCH.md` (or nowhere)?
 
-Ablage (nur bestehende Dateien, keine Parallelstruktur):
+Storage (existing files only, no parallel structure):
 
-- Wiederverwendbare Stolpersteine/Fehler → `AGENTS.md` „Bekannte Fallstricke“ (bestehende Einträge ergänzen/zusammenführen).
-- Dauerhafte Entscheidung inkl. verworfener Alternativen → `DECISIONS.md` mit `D-`-ID.
-- Offene Erkenntnis/Aufgabe → `TASKS.md` mit ID.
-- Kurzlebig/Debugging → `SCRATCH.md`, später leeren.
-- Wiederverwendbare Prozedur → optional OpenClaw Skill Workshop (`skill_workshop` / `/learn`); gelernte oder aktualisierte Skills im Abschnitt `## Skills` der `AGENTS.md` dokumentieren. Codebase-Wissen gehört nicht in gelernte Skills.
+- Reusable pitfalls/errors → `AGENTS.md` "Known Pitfalls" (extend/merge existing entries).
+- Durable decision incl. rejected alternatives → `DECISIONS.md` with `D-` ID.
+- Open insight/task → `TASKS.md` with ID.
+- Ephemeral/debugging → `SCRATCH.md`, clear later.
+- Reusable procedure → optionally OpenClaw Skill Workshop (`skill_workshop` / `/learn`); document learned or updated skills in `## Skills` of `AGENTS.md`. Codebase knowledge does not belong in learned skills.
 
-Regeln:
+Rules:
 
-- Nur verifizierte, belegbare Lehren (Befehl, Pfad, Fehlermeldung) eintragen; keine Vermutungen.
-- Nichts Dauerhaftes gefunden → ausdrücklich „keine dauerhafte Lehre“ im Abschlussbericht vermerken.
-- Sicherheits-/Freigaberegeln und bestehende Architekturentscheidungen nie stillschweigend aufweichen.
-- Die Lernschleife ersetzt keine Tests; sie dokumentiert nur Belegtes.
+- Only verified, evidence-backed lessons (command, path, error message); no guesses.
+- If nothing durable was found → explicitly note "no durable lesson" in the final report.
+- Never silently weaken security/approval rules or existing architecture decisions.
+- The learning loop does not replace tests; it documents only what is proven.
 
-## 2. Einstellungen (Frontmatter)
+## 2. Settings (Frontmatter)
 
-`learning_loop`, `learning_skill_mode` (`auto|manual|off`), `learning_review_mode` (`propose|apply|off`), `learning_review_interval` (`daily|weekly|monthly|off`). Standard: `true`, `auto`, `propose`, `weekly`.
+`learning_loop`, `learning_skill_mode` (`auto|manual|off`), `learning_review_mode` (`propose|apply|off`), `learning_review_interval` (`daily|weekly|monthly|off`). Default: `true`, `auto`, `propose`, `weekly`.
 
-## 3. Periodischer Learning-Review
+## 3. Periodic Learning Review
 
-Im Memory-Lint gemäß Intervall (Standard wöchentlich):
+During memory lint according to interval (default weekly):
 
-- Letzte abgeschlossene Aufgaben, Entscheidungen und Fallstricke durchsehen.
-- Fehlende, doppelte oder widersprüchliche Lehren identifizieren; bestehende Einträge aktualisieren/abgelöste markieren (nicht löschen).
-- Wiederkehrende Abläufe vorschlagen (Skript/Skill/Template).
-- Bei `propose` (Standard): Ergebnisse als Vorschläge mit T-ID in `TASKS.md`; `AGENTS.md`/`DECISIONS.md` nur nach Bestätigung ändern (Sicherung vorher). Bei `apply` nur nach ausdrücklichem Opt-in und Sicherung.
-- Bei `learning_loop: false` entfällt der Review.
+- Review recent completed tasks, decisions, and pitfalls.
+- Identify missing, duplicate, or contradictory lessons; update existing entries/mark superseded (do not delete).
+- Suggest recurring workflows (script/skill/template).
+- In `propose` (default): record results as suggestions with T-ID in `TASKS.md`; change `AGENTS.md`/`DECISIONS.md` only after confirmation (backup first). In `apply`: only with explicit opt-in and backup.
+- With `learning_loop: false` the review is skipped.
 
 ## 4. OpenClaw Self-Learning (Skill Workshop)
 
-- Standardmäßig aktiv (Runtime-Default). Konfigurationspfad ist versionsabhängig: aktuelle Doku nennt `plugins.entries.skill-workshop.config.autonomous.mode` (`off|propose|auto`), ältere Installationen `skills.workshop.autonomous.mode`. Vor Änderung effektiven Pfad/Wert versionsabhängig prüfen (z. B. `openclaw config get ...`); Änderung nur mit Zustimmung. `propose` bevorzugen, wo verfügbar.
-- Hintergrund-Review kann lesen/suchen und `skill_workshop` nutzen – kein `exec`, `write` oder `message`. Jede Änderung ist versioniert und mit „undo“ / `openclaw skills workshop restore <name>` umkehrbar.
-- Neue/aktualisierte gelernte Skills im Abschnitt `## Skills` dokumentieren (Name, Quelle, Datum, Zweck).
-- Wiederverwendbare Prozeduren manuell über `/learn` oder Foreground-Skill speichern; keine Geheimnisse in Skills.
-- Kein automatisches Umschreiben von Projektregeln/Sicherheitsvorgaben durch Self-Learning.
+- Enabled by default (runtime default). Config path is version-dependent: current docs name `plugins.entries.skill-workshop.config.autonomous.mode` (`off|propose|auto`), older installations `skills.workshop.autonomous.mode`. Check effective path/value depending on version (e.g. `openclaw config get ...`); change only with consent. Prefer `propose` where available.
+- Background review can read/search and use `skill_workshop` – no `exec`, `write`, or `message`. Every change is versioned and reversible with "undo" / `openclaw skills workshop restore <name>`.
+- Document new/updated learned skills under `## Skills` (name, source, date, purpose).
+- Save reusable procedures manually via `/learn` or foreground skill; no secrets in skills.
+- No automatic rewriting of project rules/security requirements by self-learning.
 
-## 5. Automatisierung (optional, nur mit Zustimmung)
+## 5. Automation (Optional, Consent Only)
 
-Memory-Lint und Learning-Review können als OpenClaw-Automation (z. B. wöchentlich) eingerichtet werden. Die Automation darf nur prüfen/vorschlagen; Änderungen an Projektdateien bleiben bestätigungspflichtig. Einrichtung siehe `README.md` (Abschnitt Automations).
+Memory lint and learning review can be set up as OpenClaw automations (e.g. weekly). Automation may only inspect/propose; changes to project files remain approval-required. Setup see `README.md` (Automations section).

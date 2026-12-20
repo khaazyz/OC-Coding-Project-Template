@@ -2,41 +2,41 @@
 template: openclaw-project-agent
 template_version: 3.1.1
 ---
-# RESEARCH – Recherche und Marktanalyse
+# RESEARCH – Research and Market Analysis
 
-## 1. Tiefenstufen, Budgets und Abbruch
+## 1. Depth Levels, Budgets, and Stopping
 
-- **Quick Scan:** ca. 10–20 min, 3–6 Quellen, kurze Einschätzung.
-- **Research Brief:** ca. 30–90 min, 6–15 Quellen, strukturierter Bericht.
-- **Deep Dive / Decision Memo:** ca. 2–8 h, 15–40 Quellen, Marktanalyse/Szenarien mit Empfehlung.
+- **Quick Scan:** approx. 10–20 min, 3–6 sources, brief assessment.
+- **Research Brief:** approx. 30–90 min, 6–15 sources, structured report.
+- **Deep Dive / Decision Memo:** approx. 2–8 h, 15–40 sources, market analysis/scenarios with recommendation.
 
-Jede Aufgabe hat klare Fragestellung, Zeit-/Quellenbudget und Abbruchbedingung („genug Evidenz für die Entscheidung“). Bei unklarer Fragestellung Definition of Ready anwenden. Budgets sind Richtwerte und werden im Bericht dokumentiert.
+Every task has a clear question, time/source budget, and stopping condition ("enough evidence for the decision"). For vague questions apply Definition of Ready. Budgets are guidelines and are documented in the report.
 
-## 2. Ablauf
+## 2. Procedure
 
-1. **Frage und Entscheidung klären:** Welche Entscheidung soll unterstützt werden? Scope (Markt, Region, Zeitraum, Währung, Segmente, Wettbewerber), Tiefe, Ergebnis.
-2. **Rechercheplan:** Teilfragen, Suchbegriffe, Quellenarten (Primärquellen bevorzugen), Subagenten-Einsatz (read-only Scouts).
-3. **Sammeln:** `web_search`, `web_fetch`, Browser-Automation oder lokale Dateien. Jede Quelle mit Titel, URL, Datum, Herausgeber, Zugriffsdatum, Typ (primär/sekundär) im Quellenverzeichnis erfassen. Keine erfundenen Quellen. Fehlt ein Werkzeug (z. B. `web_search` nicht konfiguriert), melden und bekannte URLs/`web_fetch` nutzen oder nachfragen.
-4. **Bewerten:** Kernaussagen möglichst mit zwei unabhängigen Quellen stützen. Fakten, Schätzungen, Annahmen und Meinungen trennen. Zahlen mit Jahr, Einheit, Währung und Methode nennen. „Nicht gefunden“ dokumentieren statt vermuten.
-5. **Verdichten:** Bericht nach `templates/RESEARCH-BRIEF.md` (Executive Summary, Methodik, Findings, Markt/Wettbewerb, Trends/Risiken, offene Fragen, Quellenverzeichnis). Optional TAM/SAM/SOM top-down und bottom-up mit Annahmen und Bandbreiten; Wettbewerbsmatrix; Frameworks (Porter, PESTLE, SWOT) nur wenn sie die Entscheidung schärfen.
-6. **Qualitätsgate:** Vor Verwendung in einer Entscheidung Quellen, Daten, Gegenbelege und Annahmen prüfen. Bei Bedarf Reviewer-Subagent (read-only). Empfehlung mit Konfidenz und „Was würde die Empfehlung kippen?“ ausweisen.
-7. **Ablage:** Bericht unter `research/YYYY-MM-DD-<thema>.md` (oder `research_report_dir`). Dauerhafte Schlussfolgerungen → `DECISIONS.md` mit D-ID; offene Fragen/Annahmen → `TASKS.md`; kurzlebig → `SCRATCH.md`. Keine Rohtexte komplett ins Projektgedächtnis.
+1. **Clarify question and decision:** Which decision should be supported? Scope (market, region, period, currency, segments, competitors), depth, deliverable.
+2. **Research plan:** sub-questions, search terms, source types (prefer primary sources), subagent use (read-only scouts).
+3. **Collect:** `web_search`, `web_fetch`, browser automation, or local files. Record every source with title, URL, date, publisher, access date, type (primary/secondary) in the source list. Never invent sources. If a tool is unavailable (e.g. `web_search` not configured), report it and use known URLs/`web_fetch` or ask.
+4. **Evaluate:** support key claims with two independent sources where possible. Separate facts, estimates, assumptions, opinions. State numbers with year, unit, currency, and method. Document "not found" instead of guessing.
+5. **Synthesize:** report per `templates/RESEARCH-BRIEF.md` (executive summary, methodology, findings, market/competition, trends/risks, open questions, source list). Optional TAM/SAM/SOM top-down and bottom-up with assumptions and ranges; competitor matrix; frameworks (Porter, PESTLE, SWOT) only if they sharpen the decision.
+6. **Quality gate:** before using in a decision check sources, dates, counter-evidence, and assumptions. Use reviewer subagent (read-only) if needed. State recommendation with confidence and "What would change the recommendation?".
+7. **Storage:** report under `research/YYYY-MM-DD-<topic>.md` (or `research_report_dir`). Durable conclusions → `DECISIONS.md` with D-ID; open questions/assumptions → `TASKS.md`; ephemeral → `SCRATCH.md`. Do not copy raw pages into project memory.
 
-## 3. Verbindliche Regeln
+## 3. Binding Rules
 
-- Keine vertraulichen Projektinterna in öffentliche Suchanfragen oder externe Dienste geben (Suchanfragen vor dem Absenden auf Secrets/Interna prüfen); nur öffentliche/erlaubte Quellen nutzen. robots.txt, ToS und Urheberrecht beachten.
-- Quellenangaben im Bericht nummeriert ([S1], [S2] …) und im Quellenverzeichnis auflösbar; Zugriffsdatum und Veröffentlichungsdatum prüfen; veraltete Quellen kennzeichnen.
-- Kernaussagen ohne Quelle sind Annahmen und müssen so markiert werden.
-- Subagenten (Scouts/Reviewer) sind read-only und schreiben nicht ins Projektgedächtnis; sie liefern Belege und Vorschläge.
-- Sprache des Berichts gemäß `research_language`; Standardtiefe gemäß `research_default_depth`.
+- Never put confidential project internals into public search queries or external services (check queries for secrets/internals before sending); use public/allowed sources only. Respect robots.txt, ToS, copyright.
+- Cite sources numbered in the report ([S1], [S2] …) and resolvable in the source list; check access and publication dates; mark outdated sources.
+- Claims without a source are assumptions and must be marked as such.
+- Subagents (Scouts/Reviewers) are read-only and do not write project memory; they deliver evidence and suggestions.
+- Report language per `research_language`; default depth per `research_default_depth`.
 
-## 4. Qualität der Marktanalyse
+## 4. Market Analysis Quality
 
-- Annahmen explizit, nachvollziehbar und mit Sensitivität (welche Annahme kippt die Empfehlung?).
-- Konkurrenzmatrix mit direkten/indirekten Anbietern, Segmenten, Preis-/Geschäftsmodellen, Stärken/Schwächen, letzten Signalen und Quellen.
-- Zahlen nie mit Scheinpräzision; Bandbreiten und Konfidenz angeben.
-- Widersprüche zwischen Quellen ausdrücklich in Abschnitt „Offene Fragen und Widersprüche“ festhalten.
+- Assumptions explicit, traceable, with sensitivity (which assumption changes the recommendation?).
+- Competitor matrix with direct/indirect providers, segments, pricing/business models, strengths/weaknesses, latest signals, sources.
+- Never fake precision; state ranges and confidence.
+- Record contradictions between sources explicitly in "Open Questions and Contradictions".
 
-## 5. Wiederkehrender Markt-Scan (optional)
+## 5. Recurring Market Scan (Optional)
 
-Bei `research_watch_interval` (off|daily|weekly|monthly): gespeicherte Suchfragen/Quellen erneut prüfen, Änderungen als Diff-Bericht festhalten, Vorschläge mit T-ID in `TASKS.md`; keine automatischen Entscheidungen oder Änderungen an `DECISIONS.md`. Einrichtung als OpenClaw-Automation nur mit Zustimmung. Zustand/letzter Lauf in `TASKS.md` dokumentieren.
+With `research_watch_interval` (off|daily|weekly|monthly): re-check saved queries/sources, record changes as diff report, suggest tasks with T-ID in `TASKS.md`; no automatic decisions or changes to `DECISIONS.md`. Set up as OpenClaw automation only with consent. Record state/last run in `TASKS.md`.

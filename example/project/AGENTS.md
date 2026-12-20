@@ -1,6 +1,6 @@
 ---
-project: "Notizbuch-CLI"
-project_path: "/Users/example/projects/notizbuch-cli"
+project: "Notebook CLI"
+project_path: "/Users/example/projects/notebook-cli"
 template_version: "3.1.1"
 setup_complete: true
 setup_date: "2026-01-15"
@@ -9,8 +9,8 @@ versioning_scheme: "semver"
 last_release: "2026-02-10"
 release_channel: "stable"
 version_control: "git"
-backup_location: "/Users/example/backups/notizbuch-cli"
-docs_language: "de"
+backup_location: "/Users/example/backups/notebook-cli"
+docs_language: "en"
 learning_loop: true
 learning_skill_mode: "auto"
 learning_review_mode: "propose"
@@ -18,7 +18,7 @@ learning_review_interval: "weekly"
 research_enabled: true
 research_default_depth: "brief"
 research_report_dir: "research"
-research_language: "de"
+research_language: "en"
 research_watch_interval: "off"
 subagents_mode: "read-only"
 subagent_max_workers: 2
@@ -32,98 +32,98 @@ subagent_timeout_max_s: 3600
 build_command: "npm run build"
 test_command: "npm test"
 lint_command: "npm run lint"
-deploy_command: "n/a (lokales CLI)"
+deploy_command: "n/a (local CLI)"
 approval_required: true
 last_memory_lint: "2026-01-22"
 ---
 
-# AGENTS.md – Notizbuch-CLI
+# AGENTS.md – Notebook CLI
 
-## Projekt
+## Project
 
-- **Name:** Notizbuch-CLI
-- **Zweck:** Kleines Kommandozeilen-Werkzeug zum Verwalten lokaler Markdown-Notizen.
-- **Projektpfad:** /Users/example/projects/notizbuch-cli
-- **Projektgedächtnis:** AGENTS.md, PROJECT.md, ARCHITECTURE.md, INFRASTRUCTURE.md, TASKS.md, DECISIONS.md, DEPLOYMENT.md, TASKS-ARCHIVE.md, CHANGE.md, RELEASES.md
-- **Arbeitsnotizen:** SCRATCH.md (temporär)
-- **Dokumentationssprache:** de
-- **Versionsverwaltung:** Git
-- **Sicherungsort:** /Users/example/backups/notizbuch-cli
+- **Name:** Notebook CLI
+- **Purpose:** Small command-line tool for managing local Markdown notes.
+- **Project path:** /Users/example/projects/notebook-cli
+- **Project memory:** AGENTS.md, PROJECT.md, ARCHITECTURE.md, INFRASTRUCTURE.md, TASKS.md, DECISIONS.md, DEPLOYMENT.md, TASKS-ARCHIVE.md, CHANGE.md, RELEASES.md
+- **Scratch notes:** SCRATCH.md (temporary)
+- **Documentation language:** en
+- **Version control:** Git
+- **Backup location:** /Users/example/backups/notebook-cli
 
-## Systeme und Rollen
+## Systems and Roles
 
-- **Entwicklungssystem:** Mac mini, macOS; einzige Maschine für Quellcode.
-- **Server-/Hosting-Umgebung:** nicht vorhanden.
-- **Test-/Ausführungssysteme:** nicht vorhanden (lokale Tests genügen).
-- **Netzwerk/Fernzugang:** keiner erforderlich.
+- **Development system:** Mac mini, macOS; only machine for source code.
+- **Server/hosting environment:** not present.
+- **Test/execution systems:** not present (local tests suffice).
+- **Network/remote access:** none required.
 
-## Build, Test und Prüfung
+## Build, Test, and Verification
 
 - **Build:** `npm run build`
 - **Test:** `npm test`
-- **Lint/Typecheck:** `npm run lint`
-- **Deployment/Update:** n/a
+- **Lint/typecheck:** `npm run lint`
+- **Deployment/update:** n/a
 
-## Bekannte Fallstricke
+## Known Pitfalls
 
-- Pfade mit Leerzeichen in Windows-Shell: immer in Anführungszeichen setzen.
+- Paths with spaces in Windows shells: always quote them.
 
 ## Skills
 
-| Skill | Quelle | Installiert am | Zweck |
+| Skill | Source | Installed on | Purpose |
 |---|---|---|---|
-| reverse-engineer-anything | lokal | 2026-01-15 | Analyse von Binärdateien und Protokollen |
+| reverse-engineer-anything | local | 2026-01-15 | Analysis of binaries and protocols |
 
-## Lernschleife
+## Learning Loop
 
-- **Aktiv:** ja
-- **Gelernte Skills:** auto
-- **Projekt-Learning-Review:** propose
-- **Intervall:** weekly
-- **Ablage:** Fallstricke → AGENTS.md; Entscheidungen → DECISIONS.md; Aufgaben → TASKS.md; kurzlebig → SCRATCH.md
+- **Enabled:** yes
+- **Learned skills:** auto
+- **Project learning review:** propose
+- **Interval:** weekly
+- **Storage:** pitfalls → AGENTS.md; decisions → DECISIONS.md; tasks → TASKS.md; ephemeral → SCRATCH.md
 
-## Recherche und Marktanalyse
+## Research and Market Analysis
 
-- **Aktiv:** ja
-- **Standardtiefe:** brief
-- **Berichtsordner:** research/
-- **Berichtssprache:** de
-- **Erlaubte Quellen:** öffentliches Web, eigene Dateien
-- **Wiederkehrender Markt-Scan:** off
-- **Berichtsformat:** `templates/RESEARCH-BRIEF.md`
+- **Enabled:** yes
+- **Default depth:** brief
+- **Report directory:** research/
+- **Report language:** en
+- **Allowed sources:** public web, own files
+- **Recurring market scan:** off
+- **Report format:** `templates/RESEARCH-BRIEF.md`
 
-## Subagenten
+## Subagents
 
-- **Modus:** read-only (keine Write-Worker freigegeben)
-- **Parallelität:** max. 2 Read-only; Write-Worker nicht erlaubt; Nesting max. Tiefe 1
-- **Timeouts:** Scout 900 s, Reviewer 900 s, Worker 1800 s, Tester 1200 s; Override max. 3600 s
-- **Gedächtnis:** Subagenten schreiben nie die Projektgedächtnisdateien; nur Vorschläge mit IDs an den Hauptagenten
-- **Kontakt:** Blocker/Approvals über den Hauptagenten; kein direkter Nutzerkontakt
+- **Mode:** read-only (no write workers approved)
+- **Parallelism:** max 2 read-only; write workers not allowed; nesting max depth 1
+- **Timeouts:** Scout 900 s, Reviewer 900 s, Worker 1800 s, Tester 1200 s; override max 3600 s
+- **Memory:** subagents never write project memory files; only proposals with IDs to the main agent
+- **Contact:** blockers/approvals via the main agent; no direct user contact
 
-## Arbeitsregeln
+## Working Rules
 
-- Quellcodeänderungen ausschließlich auf dem Entwicklungssystem.
-- Keine Geheimnisse in Projektdateien speichern.
-- Neue Abhängigkeiten nur nach kurzer Prüfung bestehender Alternativen.
-- Aufgaben, Bugs und Entscheidungen mit IDs führen (T-, B-, D-) und querverweisen.
-- Bei App-Releases `CHANGE.md` und `RELEASES.md` aktualisieren.
+- Change source code only on the development system.
+- Never store secrets in project files.
+- Add new dependencies only after a quick review of existing alternatives.
+- Track tasks, bugs, and decisions with IDs (T-, B-, D-) and cross-reference them.
+- On app releases update `CHANGE.md` and `RELEASES.md`.
 
-## Freigaben
+## Approvals
 
-- Destruktive Änderungen an Nutzerdaten: nur nach Zustimmung.
+- Destructive changes to user data: only after approval.
 
-## Startregeln
+## Start Rules
 
-0. Startkarte enthält den eingebetteten Betriebskern; bei Sitzungsstart/Reset Startkarte + diese AGENTS.md + TASKS.md + Checkpoint lesen.
-1. AGENTS.md und TASKS.md lesen.
-2. Bei Bedarf ARCHITECTURE.md und DECISIONS.md nachlesen.
-3. Quellcode prüfen, Stand rekonstruieren, dann arbeiten.
-4. Sitzungsstart-Check: Pfad, `setup_complete`, `last_memory_lint`, `template_version` prüfen; Abweichung in TASKS.md vermerken.
+0. The start card contains the embedded operating core; on session start/reset read start card + this AGENTS.md + TASKS.md + checkpoint.
+1. Read AGENTS.md and TASKS.md.
+2. Read ARCHITECTURE.md and DECISIONS.md as needed.
+3. Inspect source code, reconstruct state, then work.
+4. Session-start check: path, `setup_complete`, `last_memory_lint`, `template_version`; record deviations in TASKS.md.
 
-## Mehrere Projekte
+## Multiple Projects
 
-- Standard: ein OpenClaw-Agent pro Projekt. Keine Registry; ein Projekt.
+- Default: one OpenClaw agent per project. No registry; single project.
 
-## Wartung
+## Maintenance
 
-- Memory-Lint wöchentlich bzw. wenn `last_memory_lint` älter als 7 Tage ist.
+- Memory lint weekly or when `last_memory_lint` is older than 7 days.

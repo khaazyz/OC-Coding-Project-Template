@@ -1,10 +1,10 @@
-# INFRASTRUCTURE.md – Notizbuch-CLI
+# INFRASTRUCTURE.md – Notebook CLI
 
-## Systeme und Rollen
+## Systems and Roles
 
-### Entwicklungssystem
-- **Rolle/Zweck:** Entwicklung und Tests
-- **System/OS/Plattform:** Mac mini, macOS
-- **Projektpfad:** /Users/example/projects/notizbuch-cli
-- **Erlaubte Aufgaben:** Quellcode, Tests, Doku
-- **Zuletzt verifiziert:** 2026-01-20
+### Development system
+- **Role/purpose:** development and tests
+- **System/OS/platform:** Mac mini, macOS
+- **Project path:** /Users/example/projects/notebook-cli
+- **Allowed tasks:** source code, tests, docs
+- **Last verified:** 2026-01-20

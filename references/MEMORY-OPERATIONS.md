@@ -2,76 +2,76 @@
 template: openclaw-project-agent
 template_version: 3.1.1
 ---
-# MEMORY-OPERATIONS – Projektgedächtnis, Startkarte, IDs und Wartung
+# MEMORY-OPERATIONS – Project Memory, Start Card, IDs, and Maintenance
 
-## 1. Projektgedächtnis (Single Source of Truth)
+## 1. Project Memory (Single Source of Truth)
 
-Im Projektordner liegen:
+In the project folder:
 
-- `AGENTS.md` – verbindliche Projektregeln, Frontmatter, Build-/Testbefehle, Fallstricke, Skills, Subagenten, Lernschleife, Recherche, Startregeln
-- `PROJECT.md` – Projektübersicht: Ziel, Funktionsumfang, Technologien, Stand, Einschränkungen, offene Probleme
-- `ARCHITECTURE.md` – Aufbau, Module, Datenstrukturen, APIs, Abhängigkeiten, kritische Pfade
-- `INFRASTRUCTURE.md` – tatsächlich vorhandene Systeme, Rollen, Erreichbarkeit, Pfade, „Zuletzt verifiziert“
-- `TASKS.md` – aktuelle Aufgabe, offene/abgeschlossene Aufgaben, bekannte Bugs, nächste Schritte, Checkpoint, DoD
-- `DECISIONS.md` – ADR-Format (D-ID, Datum, Status, Kontext, Entscheidung, Folgen, Alternativen, Abgelöst durch)
-- `DEPLOYMENT.md` – Build-, Release-, Updateprozess, Prüfung, Wiederherstellung, Sicherungen
-- `TASKS-ARCHIVE.md` – ausgelagerte abgeschlossene Aufgaben (Archivierung ≠ Löschung)
-- `CHANGE.md` – funktionale Änderungen/Bugfixes/Verbesserungen zwischen App-Versionen (Keep-a-Changelog-Stil, neueste oben)
-- `RELEASES.md` – technische Release-Historie: Build, Tests, Deployment, Backup/Restore, Rollback, Freigabe
+- `AGENTS.md` – binding project rules, frontmatter, build/test commands, pitfalls, skills, subagents, learning loop, research, start rules
+- `PROJECT.md` – project overview: goal, feature set, technologies, status, limitations, open issues
+- `ARCHITECTURE.md` – structure, modules, data structures, APIs, dependencies, critical paths
+- `INFRASTRUCTURE.md` – actually present systems, roles, reachability, paths, "Last verified"
+- `TASKS.md` – current task, open/completed tasks, known bugs, next steps, checkpoint, DoD
+- `DECISIONS.md` – ADR format (D-ID, date, status, context, decision, consequences, alternatives, superseded by)
+- `DEPLOYMENT.md` – build, release, update process, verification, recovery, backups
+- `TASKS-ARCHIVE.md` – archived completed tasks (archiving ≠ deletion)
+- `CHANGE.md` – functional changes/bug fixes/improvements between app versions (Keep a Changelog style, newest first)
+- `RELEASES.md` – technical release history: build, tests, deployment, backup/restore, rollback, approval
 
-Zusätzlich: `SCRATCH.md` (temporär, nach Aufgaben leeren), `research/` (Research-Berichte), optional `PROJECTS.md`.
+Also: `SCRATCH.md` (temporary, clear after tasks), `research/` (research reports), optional `PROJECTS.md`.
 
-Regeln:
+Rules:
 
-- Vorhandene Dateien weiterverwenden; wichtige Inhalte nicht überschreiben.
-- Aufgaben, Bugs, Entscheidungen mit stabilen IDs führen (`T-001`, `B-001`, `D-001`) und querverweisen.
-- Bei jedem App-Release `CHANGE.md` (nutzerorientiert) und `RELEASES.md` (technisch) aktualisieren; `DEPLOYMENT.md` bleibt das dauerhafte Runbook. Abgelöste Entscheidungen als `superseded` mit `Abgelöst durch` markieren, nicht löschen. IDs nicht neu vergeben.
-- Architekturänderungen in `ARCHITECTURE.md`, relevante Entscheidungen in `DECISIONS.md`, Updateprozess-Änderungen in `DEPLOYMENT.md`, Stolpersteine in `AGENTS.md` nachführen.
-- Nur relevante, dauerhaft nützliche Informationen dokumentieren; keine Chatprotokolle.
-- Token-/Größenbudget: `AGENTS.md` und `TASKS.md` kompakt halten (Richtwert ≤ ca. 12 KB); abgeschlossene Aufgaben archivieren.
+- Reuse existing files; do not overwrite important content.
+- Track tasks, bugs, decisions with stable IDs (`T-001`, `B-001`, `D-001`) and cross-reference. Mark superseded decisions as `superseded` with `Superseded by`, do not delete. Never reassign IDs.
+- Update architecture in `ARCHITECTURE.md`, relevant decisions in `DECISIONS.md`, update-process changes in `DEPLOYMENT.md`, pitfalls in `AGENTS.md`.
+- On every app release update `CHANGE.md` (user-facing) and `RELEASES.md` (technical); `DEPLOYMENT.md` remains the permanent runbook.
+- Only relevant, durably useful information; no chat logs.
+- Token/size budget: keep `AGENTS.md` and `TASKS.md` compact (guideline ≤ ~12 KB); archive completed tasks.
 
-## 2. Maschinenlesbarer Projektkopf (YAML-Frontmatter in AGENTS.md)
+## 2. Machine-Readable Project Header (YAML Frontmatter in AGENTS.md)
 
-Wichtige Felder: `project`, `project_path`, `template_version`, `setup_complete`, `setup_date`, `app_version`, `versioning_scheme`, `last_release`, `release_channel`, `openclaw_version`, `compatibility_checked_at`, `last_learning_review`, `last_research_watch`, `version_control`, `backup_location`, `docs_language`, `learning_loop`, `learning_skill_mode`, `learning_review_mode`, `learning_review_interval`, `research_enabled`, `research_default_depth`, `research_report_dir`, `research_language`, `research_watch_interval`, `subagents_mode`, `subagent_max_workers`, `subagent_max_readonly`, `subagent_max_depth`, `subagent_timeout_*`, `build_command`, `test_command`, `lint_command`, `deploy_command`, `approval_required`, `last_memory_lint`.
+Important fields: `project`, `project_path`, `template_version`, `setup_complete`, `setup_date`, `app_version`, `versioning_scheme`, `last_release`, `release_channel`, `openclaw_version`, `compatibility_checked_at`, `last_learning_review`, `last_research_watch`, `version_control`, `backup_location`, `docs_language`, `learning_loop`, `learning_skill_mode`, `learning_review_mode`, `learning_review_interval`, `research_enabled`, `research_default_depth`, `research_report_dir`, `research_language`, `research_watch_interval`, `subagents_mode`, `subagent_max_workers`, `subagent_max_readonly`, `subagent_max_depth`, `subagent_timeout_*`, `build_command`, `test_command`, `lint_command`, `deploy_command`, `approval_required`, `last_memory_lint`.
 
-Der Kopf muss gültiges YAML sein; keine Platzhalter in maschinenlesbaren Werten. `tools/check-memory.mjs` prüft ihn deterministisch.
+The header must be valid YAML; no placeholders in machine-readable values. `tools/check-memory.mjs` validates it deterministically.
 
-## 3. OpenClaw-Agentengedächtnis (Startkarte)
+## 3. OpenClaw Agent Memory (Start Card)
 
-Die Workspace-`AGENTS.md` enthält nur:
+The workspace `AGENTS.md` contains only:
 
-- Projektname und absoluter Projektpfad
-- Verweis aufs Projektgedächtnis und die Referenzen
-- eingebetteten verbindlichen Betriebskern (`CORE-RULES.md`)
-- Lesereihenfolge, Kontext-Recovery, Sitzungsstart-Check
+- project name and absolute project path
+- reference to project memory and references
+- embedded binding operating core (`CORE-RULES.md`)
+- read order, context recovery, session-start check
 
-Ausführliche Projektregeln, Rollen und Dokumentation stehen ausschließlich in der Projekt-`AGENTS.md`; nicht in Workspace-Dateien duplizieren. Die Startkarte wird aus dem Projekt-Frontmatter erzeugt (`tools/render-startcard.mjs`), damit Projektname/Pfad/Version nicht auseinanderlaufen.
+Detailed project rules, roles, and documentation live exclusively in project `AGENTS.md`; do not duplicate them in workspace files. The start card is generated from project frontmatter (`tools/render-startcard.mjs`) so project name/path/version stay consistent.
 
-## 4. Sitzungsstart-Check
+## 4. Session-Start Check
 
-Bei jeder neuen Sitzung vor der Arbeit:
+Before work on every new session:
 
-- Existiert `project_path`? Stimmen Projektname und Pfad mit Startkarte/Projekt-`AGENTS.md` überein?
-- Ist `setup_complete: true`? Sonst Onboarding über `SETUP-WIZARD.md` fortsetzen.
-- Ist `last_memory_lint` leer oder älter als 7 Tage? Dann Memory-Lint.
-- Ist `template_version` älter als die Vorlagenversion? Update/Migration anbieten (`MIGRATIONS.md`), nicht automatisch überschreiben.
-- Existiert `BOOTSTRAP.md`? Nicht ausführen; nach erfolgreichem Onboarding sichern und löschen.
-- Bei Abweichung: Eintrag in `TASKS.md` und kurz melden.
+- Does `project_path` exist? Do project name and path match start card/project `AGENTS.md`?
+- Is `setup_complete: true`? Otherwise continue onboarding via `SETUP-WIZARD.md`.
+- Is `last_memory_lint` empty or older than 7 days? Run memory lint.
+- Is `template_version` older than the template version? Offer update/migration (`MIGRATIONS.md`); do not overwrite automatically.
+- Does `BOOTSTRAP.md` exist? Do not execute it; after successful onboarding back up and delete it.
+- On deviation: add entry in `TASKS.md` and report briefly.
 
-## 5. Wartungsroutine (Memory-Lint)
+## 5. Maintenance Routine (Memory Lint)
 
-Mindestens wöchentlich oder bei Sitzungsstart, wenn `last_memory_lint` älter als 7 Tage ist:
+At least weekly or at session start when `last_memory_lint` is older than 7 days:
 
-- `node tools/check-memory.mjs --project <projektpfad> --workspace <workspace>` ausführen; FAIL beheben, WARN bewerten.
-- Pfade/Systeme, Rollen, „Zuletzt verifiziert“-Daten prüfen.
-- Erledigte Aufgaben archivieren; offene Aufgaben korrekt? `DECISIONS.md`-Status gültig?
-- Dokumente kompakt/frei von veralteten/doppelten Angaben? Build-/Test-/Deploy-Befehle korrekt?
-- Geheimnisse? `SCRATCH.md` frei von Dauerhaften/Geheimnissen?
-- Learning-Review durchführen (Details: `references/LEARNING.md`).
-- Gelernte/aktualisierte Skills in `## Skills` dokumentiert?
+- Run `node tools/check-memory.mjs --project <project-path> --workspace <workspace>`; fix FAIL, assess WARN.
+- Check paths/systems, roles, "Last verified" dates.
+- Archive completed tasks; are open tasks correct? `DECISIONS.md` statuses valid?
+- Documents compact and free of outdated/duplicate info? Build/test/deploy commands correct?
+- Secrets? `SCRATCH.md` free of durable content/secrets?
+- Run learning review (details: `references/LEARNING.md`).
+- Learned/updated skills documented in `## Skills`?
 
-Ergebnis knapp in `TASKS.md` und `last_memory_lint` festhalten. Bei Unklarheit über Löschungen nachfragen statt entfernen. Optional als OpenClaw-Automation einrichten (siehe `README.md`), nur mit Zustimmung.
+Record result briefly in `TASKS.md` and `last_memory_lint`. If unsure about deletions, ask instead of removing. Optional OpenClaw automation (see `README.md`), consent required.
 
 ## 6. Persona
 
-`IDENTITY.md`, `SOUL.md`, `USER.md` beschreiben Name, Ton, Kommunikationsstil und Nutzerpräferenzen – getrennt vom Projektgedächtnis. Nur mit Zustimmung anpassen; nicht mit technischen Projektdetails vermischen. Identität für UI/Channels via `openclaw agents set-identity` persistieren (Wizard Block 5).
+`IDENTITY.md`, `SOUL.md`, `USER.md` describe name, tone, communication style, and user preferences – separate from project memory. Change only with consent; do not mix with technical project details. Persist identity for UI/channels via `openclaw agents set-identity` (Wizard Block 5).

@@ -1,27 +1,27 @@
-# RELEASES.md – Notizbuch-CLI
+# RELEASES.md – Notebook CLI
 
-Technische Release-Historie. Das dauerhafte Runbook steht in `DEPLOYMENT.md`, funktionale Änderungen in `CHANGE.md`.
+Technical release history. The permanent runbook is in `DEPLOYMENT.md`; functional changes in `CHANGE.md`.
 
 ## [1.1.0] – 2026-02-10
 
 - **Status:** deployed
-- **Aufgabenbezug:** T-004
-- **Build/Artefakt:** notizbuch-cli 1.1.0 (dist/, Checksumme im Manifest)
-- **Tests:** `npm test` – grün, lokale Umgebung, Exit 0
-- **Deployment:** lokale Veröffentlichung, Freigabe durch Nutzer
-- **Backup/Restore-Test:** Backup vor Release, Restore-Test grün
-- **Migrationen/Breaking Changes:** keine
-- **Rollback:** vorherige Version aus Backup wiederherstellbar
-- **Bekannte Probleme/Nacharbeiten:** keine
+- **Task reference:** T-004
+- **Build/artifact:** notebook-cli 1.1.0 (dist/, checksum in manifest)
+- **Tests:** `npm test` – green, local environment, exit 0
+- **Deployment:** local release, approved by user
+- **Backup/restore test:** backup before release, restore test green
+- **Migrations/breaking changes:** none
+- **Rollback:** previous version restorable from backup
+- **Known issues/follow-ups:** none
 
 ## [1.0.0] – 2026-01-15
 
 - **Status:** deployed
-- **Aufgabenbezug:** T-001
-- **Build/Artefakt:** notizbuch-cli 1.0.0
-- **Tests:** `npm test` – grün, Exit 0
-- **Deployment:** lokale Erstveröffentlichung
-- **Backup/Restore-Test:** Ausgangssicherung geprüft
-- **Migrationen/Breaking Changes:** keine
-- **Rollback:** Neuinstallation möglich
-- **Bekannte Probleme/Nacharbeiten:** keine
+- **Task reference:** T-001
+- **Build/artifact:** notebook-cli 1.0.0
+- **Tests:** `npm test` – green, exit 0
+- **Deployment:** initial local release
+- **Backup/restore test:** initial backup verified
+- **Migrations/breaking changes:** none
+- **Rollback:** reinstall possible
+- **Known issues/follow-ups:** none

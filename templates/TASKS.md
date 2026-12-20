@@ -1,50 +1,50 @@
-# TASKS.md – <Projektname>
+# TASKS.md – <Project name>
 
-_Archiv abgeschlossener Aufgaben: `TASKS-ARCHIVE.md`_
+_Archive of completed tasks: `TASKS-ARCHIVE.md`_
 
-**ID-Konvention:** Aufgaben `T-001`, Bugs `B-001`, Entscheidungen `D-001` (in `DECISIONS.md`). Querverweise immer über IDs, z. B. „umgesetzt durch D-003“, „behebt B-002“. IDs werden nicht neu vergeben.
+**ID convention:** Tasks `T-001`, bugs `B-001`, decisions `D-001` (in `DECISIONS.md`). Always cross-reference by IDs, e.g. "implemented by D-003", "fixes B-002". IDs are never reassigned.
 
-## CHECKPOINT (bei längeren Aufgaben)
+## CHECKPOINT (for longer tasks)
 
-- **Ziel:** <...>
-- **Erledigt:** <...>
-- **Offen:** <...>
-- **Nächster Schritt:** <...>
+- **Goal:** <...>
+- **Done:** <...>
+- **Open:** <...>
+- **Next step:** <...>
 - **Blocker:** <...>
-- **Berührte Dateien:** <...>
+- **Files touched:** <...>
 
-## AKTUELLE AUFGABE
+## CURRENT TASK
 
 - **ID:** T-001
-- **Was wird bearbeitet:** <...>
-- **Ziel:** <...>
-- **Bereits umgesetzt:** <...>
-- **Noch zu erledigen:** <...>
+- **Working on:** <...>
+- **Goal:** <...>
+- **Already implemented:** <...>
+- **Remaining:** <...>
 
-## OFFENE AUFGABEN
+## OPEN TASKS
 
-- [ ] T-001 – <Aufgabe> (Priorität: <hoch|normal|niedrig>; blockiert durch: <ID oder „–“>; Bezug: <D-/B-ID oder „–“>)
+- [ ] T-001 – <task> (priority: <high|normal|low>; blocked by: <ID or "–">; reference: <D-/B-ID or "–">)
 
-## ABGESCHLOSSENE AUFGABEN
+## COMPLETED TASKS
 
-- [x] T-001 – <Aufgabe> – <Datum> – <Komponenten> – <getestet: ja/nein> – <Entscheidung: D-xxx oder „–“>
+- [x] T-001 – <task> – <date> – <components> – <tested: yes/no> – <decision: D-xxx or "–">
 
-## BEKANNTE BUGS
+## KNOWN BUGS
 
-| ID | Beschreibung | Betroffene Komponenten | Status | Bezug |
+| ID | Description | Affected components | Status | Reference |
 |---|---|---|---|---|
-| B-001 | <...> | <...> | offen | <T-/D-ID oder „–“> |
+| B-001 | <...> | <...> | open | <T-/D-ID or "–"> |
 
-## NÄCHSTE SCHRITTE
+## NEXT STEPS
 
-- <Konkrete nächste Arbeiten mit ID-Bezug, z. B. „T-002 umsetzen“>
+- <concrete next work with ID reference, e.g. "implement T-002">
 
 ## Definition of Done
 
-- [ ] Änderung implementiert
-- [ ] Tests/Prüfungen ausgeführt und belegt (oder Nicht-Durchführbarkeit dokumentiert)
-- [ ] Aufgaben-ID/Bezüge aktualisiert, relevante Entscheidung als D-ID dokumentiert
-- [ ] Betroffene Projektgedächtnisdateien aktualisiert
-- [ ] Genutzte Skills dokumentiert (oder „keine genutzt“); neue Skill-Installationen in `AGENTS.md` unter `## Skills` nachgetragen
-- [ ] Lernschritt (Phase G) ausgeführt: dauerhafte Lehre eingetragen oder ausdrücklich „keine dauerhafte Lehre“ vermerkt
-- [ ] Abschlussbericht mit Unterscheidung entwickelt / getestet / bereitgestellt
+- [ ] Change implemented
+- [ ] Tests/checks executed and evidenced (or non-executability documented)
+- [ ] Task ID/references updated, relevant decision documented as D-ID
+- [ ] Affected project memory files updated
+- [ ] Skills used documented (or "none used"); new skill installs recorded in `AGENTS.md` under `## Skills`
+- [ ] Learning step (Phase G) executed: durable lesson added or explicitly noted "no durable lesson"
+- [ ] Final report distinguishes developed / tested / released

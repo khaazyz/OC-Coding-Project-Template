@@ -1,22 +1,22 @@
-# ARCHITECTURE.md – Notizbuch-CLI
+# ARCHITECTURE.md – Notebook CLI
 
-## Aufbau der Anwendung
-CLI → Befehlsparser → Notizspeicher → Dateisystem.
+## Application Structure
+CLI → command parser → note store → file system.
 
-## Wichtige Softwaremodule
-- `src/cli.ts` – Kommandozeilen-Einstieg
-- `src/store.ts` – Notizspeicherung
+## Key Software Modules
+- `src/cli.ts` – command-line entry point
+- `src/store.ts` – note storage
 
-## Datenstrukturen
-- `Note` mit ID, Titel, Body, Timestamp
+## Data Structures
+- `Note` with ID, title, body, timestamp
 
-## APIs und Schnittstellen
-- Lokale CLI-Befehle
+## APIs and Interfaces
+- Local CLI commands
 
-## Externe Abhängigkeiten
-- Node.js Standardbibliothek
+## External Dependencies
+- Node.js standard library
 
-## Kritische Funktionen und Abhängigkeiten
-- Schreibzugriff auf lokale Notizdateien.
+## Critical Functions and Dependencies
+- Write access to local note files.
 
-_Stand: 2026-01-15_
+_Last updated: 2026-01-15_

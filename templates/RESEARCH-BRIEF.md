@@ -3,87 +3,87 @@ template: openclaw-project-agent
 template_version: 3.1.1
 ---
 
-# Research Brief – <Thema>
+# Research Brief – <Topic>
 
-- **Datum:** <YYYY-MM-DD>
-- **Auftrag:** <Kurzauftrag>
-- **Entscheidung, die unterstützt wird:** <...>
-- **Tiefe:** <quick|brief|deep>
-- **Sprache:** <research_language>
-- **Verantwortlich:** <Hauptagent / Subagent>
-- **Zeit-/Quellenbudget:** <z. B. 45 min / 10 Quellen; tatsächlich: ...>
-- **Letzter Quellenabgleich:** <YYYY-MM-DD>
+- **Date:** <YYYY-MM-DD>
+- **Assignment:** <short assignment>
+- **Decision supported:** <...>
+- **Depth:** <quick|brief|deep>
+- **Language:** <research_language>
+- **Owner:** <main agent / subagent>
+- **Time/source budget:** <e.g. 45 min / 10 sources; actual: ...>
+- **Last source check:** <YYYY-MM-DD>
 
-## 1. Frage und Scope
+## 1. Question and Scope
 
-- **Leitfrage:** <...>
-- **Markt/Region/Zeitraum:** <...>
-- **Segmente/Wettbewerber:** <...>
-- **Währung/Einheiten:** <...>
-- **Nicht im Scope:** <...>
+- **Guiding question:** <...>
+- **Market/region/period:** <...>
+- **Segments/competitors:** <...>
+- **Currency/units:** <...>
+- **Out of scope:** <...>
 
 ## 2. Executive Summary
 
-- <Kernaussage 1> [S1]
-- <Kernaussage 2> [S2]
-- <Kernaussage 3> [S3]
+- <key finding 1> [S1]
+- <key finding 2> [S2]
+- <key finding 3> [S3]
 
-## 3. Methodik und Quellenlage
+## 3. Methodology and Source Landscape
 
-- **Vorgehen:** <Suchbegriffe, Datenbanken, Quellenarten, Subagenten>
-- **Suchprotokoll:** <Suchbegriffe/Datenbanken/Filter mit Datum; was wurde bewusst ausgeschlossen>
-- **Vertraulichkeit:** <bestätigt: keine vertraulichen Projektinterna in Suchanfragen>
-- **Zeitraum der Quellen:** <...>
-- **Einschränkungen/Lücken:** <...>
-- **Was fehlt / nicht gefunden:** <...>
+- **Approach:** <search terms, databases, source types, subagents>
+- **Search log:** <search terms/databases/filters with date; what was excluded>
+- **Confidentiality:** <confirmed: no confidential project internals in queries>
+- **Source period:** <...>
+- **Limitations/gaps:** <...>
+- **Missing / not found:** <...>
 
 ## 4. Findings
 
-### 4.1 <Finding-Titel>
+### 4.1 <Finding title>
 
-- **Aussage:** <...>
-- **Beleg:** [S1] <...>
-- **Status:** Fakt | Schätzung | Annahme | Meinung
-- **Gegenbeleg/Abweichung:** <... oder „keine gefunden“>
+- **Statement:** <...>
+- **Evidence:** [S1] <...>
+- **Status:** fact | estimate | assumption | opinion
+- **Counter-evidence/deviation:** <... or "none found">
 
-## 5. Markt und Wettbewerb
+## 5. Market and Competition
 
-### 5.1 Marktgröße und Szenarien (TAM/SAM/SOM)
+### 5.1 Market Size and Scenarios (TAM/SAM/SOM)
 
-| Methode | Annahme | Wert | Jahr | Quelle/Status |
+| Method | Assumption | Value | Year | Source/status |
 |---|---|---|---|---|
 | Top-down | <...> | <...> | <...> | [S1] |
 | Bottom-up | <...> | <...> | <...> | [S2] |
 
-- **Sensitivität:** <Welche Annahme verändert das Ergebnis am stärksten?>
-- **Bandbreite:** <...>
+- **Sensitivity:** <which assumption changes the result most?>
+- **Range:** <...>
 
-### 5.2 Wettbewerbsmatrix
+### 5.2 Competitor Matrix
 
-| Anbieter | Segment/Zielgruppe | Preis/Geschäftsmodell | Stärken | Schwächen | Letzte Signale | Quelle |
+| Provider | Segment/audience | Price/business model | Strengths | Weaknesses | Latest signals | Source |
 |---|---|---|---|---|---|---|
 | <...> | <...> | <...> | <...> | <...> | <...> | [S1] |
 
-## 6. Trends, Treiber, Risiken
+## 6. Trends, Drivers, Risks
 
 - **Trends:** <...>
-- **Treiber:** <...>
-- **Risiken/Unsicherheiten:** <...>
+- **Drivers:** <...>
+- **Risks/uncertainties:** <...>
 
-## 7. Offene Fragen und Widersprüche
+## 7. Open Questions and Contradictions
 
-- <Offene Frage> (Status: offen; ggf. T-ID in TASKS.md)
+- <open question> (status: open; T-ID in TASKS.md if needed)
 
-## 8. Empfehlung und Konfidenz (Decision Memo)
+## 8. Recommendation and Confidence (Decision Memo)
 
-- **Empfehlung:** <... oder „keine Empfehlung – nur Erkenntnisse“>
-- **Konfidenz:** hoch | mittel | niedrig
-- **Was würde die Empfehlung kippen?** <...>
-- **Nächste Prüfpunkte:** <...>
+- **Recommendation:** <... or "no recommendation – findings only">
+- **Confidence:** high | medium | low
+- **What would change the recommendation?** <...>
+- **Next checks:** <...>
 
-## 9. Quellenverzeichnis
+## 9. Source List
 
-| ID | Titel | Herausgeber | Datum | URL | Zugriff | Typ | Frische |
+| ID | Title | Publisher | Date | URL | Accessed | Type | Freshness |
 |---|---|---|---|---|---|---|---|
-| S1 | <...> | <...> | <YYYY-MM-DD> | <URL> | <YYYY-MM-DD> | Primär/Sekundär | <aktuell/veraltet> |
-| S2 | <...> | <...> | <YYYY-MM-DD> | <URL> | <YYYY-MM-DD> | Primär/Sekundär | <aktuell/veraltet> |
+| S1 | <...> | <...> | <YYYY-MM-DD> | <URL> | <YYYY-MM-DD> | primary/secondary | <current/outdated> |
+| S2 | <...> | <...> | <YYYY-MM-DD> | <URL> | <YYYY-MM-DD> | primary/secondary | <current/outdated> |

@@ -1,13 +1,13 @@
-# DECISIONS.md – Notizbuch-CLI
+# DECISIONS.md – Notebook CLI
 
-## D-001 – TypeScript statt JavaScript
+## D-001 – TypeScript instead of JavaScript
 
-- **Datum:** 2026-01-15
+- **Date:** 2026-01-15
 - **Status:** accepted
-- **Betrifft:** T-001
-- **Abgelöst durch:** –
-- **Kontext / Fragestellung:** Typsicherheit für CLI und Store.
-- **Entscheidung:** TypeScript mit strikter Konfiguration.
-- **Begründung:** Weniger Laufzeitfehler, bessere Wartbarkeit.
-- **Auswirkungen:** Build-Schritt erforderlich.
-- **Verworfene Alternativen:** JavaScript ohne Typprüfung.
+- **Affects:** T-001
+- **Superseded by:** –
+- **Context / question:** Type safety for CLI and store.
+- **Decision:** TypeScript with strict configuration.
+- **Rationale:** Fewer runtime errors, better maintainability.
+- **Consequences:** Build step required.
+- **Rejected alternatives:** JavaScript without type checking.

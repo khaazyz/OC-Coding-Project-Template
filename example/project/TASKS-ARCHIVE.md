@@ -1,12 +1,12 @@
-# TASKS-ARCHIVE.md – Notizbuch-CLI
+# TASKS-ARCHIVE.md – Notebook CLI
 
-Archivierte abgeschlossene Aufgaben. Archivierung bedeutet nicht Löschung.
+Archived completed tasks. Archiving does not mean deletion.
 
 ## 2026-01
 
-### T-001 – Projekt-Audit – 2026-01-15
-- **Was wurde umgesetzt:** Build-/Test-Befehle verifiziert, Architektur dokumentiert.
-- **Geänderte Komponenten:** PROJECT.md, ARCHITECTURE.md
-- **Tests:** `npm test` erfolgreich
-- **Bezug:** D-001
-- **Ergebnis:** abgeschlossen
+### T-001 – Project audit – 2026-01-15
+- **What was implemented:** verified build/test commands, documented architecture.
+- **Changed components:** PROJECT.md, ARCHITECTURE.md
+- **Tests:** `npm test` passed
+- **Reference:** D-001
+- **Result:** completed

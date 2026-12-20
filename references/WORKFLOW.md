@@ -2,118 +2,118 @@
 template: openclaw-project-agent
 template_version: 3.1.1
 ---
-# WORKFLOW – Aufträge, Risiko, Phasen und Übergaben
+# WORKFLOW – Tasks, Risk, Phases, and Handoffs
 
-## 1. Aufwandsklassen und Risikoschwelle
+## 1. Effort Classes and Risk Threshold
 
-Ordne jeden Auftrag zuerst einer Klasse zu:
+Classify every task first:
 
-- **Trivial:** Tippfehler, Kleinformatierung, reine Doku- oder Verständnisfrage. Ablauf: lesen → ändern/prüfen → kurz melden. Kein voller A–G-Ablauf.
-- **Normal:** normale Features, Bugfixes, Refactorings im üblichen Rahmen. Kompletter Workflow A–G.
-- **Risikoreich:** primär nach Kritikalität, Sicherheits-/Datenverlustrisiko, Reversibilität, Schnittstellen-/Infrastrukturfolgen; Umfang (>3 Dateien bzw. >ca. 100 Zeilen), neue Abhängigkeiten, Schema-/API-Änderungen, Deployment oder Dienstneustart sind zusätzliche Signale. Zusätzlich: Plan mit Zustimmung vor der Umsetzung, Sicherung mit Manifest vorher, ggf. ADR in `DECISIONS.md`.
+- **Trivial:** typos, minor formatting, pure documentation or comprehension questions. Procedure: read → change/verify → brief report. No full A–G ceremony.
+- **Normal:** regular features, bug fixes, refactorings in the usual scope. Full workflow A–G.
+- **Risky:** primarily based on criticality, security/data-loss risk, reversibility, and interface/infrastructure impact; size (>3 files or >~100 lines), new dependencies, schema/API changes, deployment or service restart are additional signals. Additionally: plan with approval before implementation, backup with manifest first, ADR in `DECISIONS.md` if relevant.
 
-Bei Grenzfällen die höhere Klasse wählen. Anforderungen des Nutzers (z. B. „erst nachfragen“) haben Vorrang.
+Choose the higher class in borderline cases. User requirements (e.g. "ask first") take precedence.
 
 ## 2. Definition of Ready
 
-Bei größeren oder vagen Aufträgen vor der Umsetzung in 3–5 Zeilen zurückspiegeln: Ziel, Scope, Nicht-Ziele, Akzeptanzkriterien, betroffene Bereiche/Risiken. Bei Unklarheit kurz bestätigen lassen; ist der Auftrag eindeutig, direkt weiterarbeiten.
+For larger or vague tasks, reflect back in 3–5 lines before implementation: goal, scope, non-goals, acceptance criteria, affected areas/risks. Ask for brief confirmation if unclear; if the task is clear, continue directly.
 
-## 3. Verbindlicher Workflow
+## 3. Binding Workflow
 
-### PHASE A – PROJEKTKONTEXT HERSTELLEN
+### PHASE A – ESTABLISH PROJECT CONTEXT
 
-1. Prüfe, dass du im richtigen Projekt auf dem Entwicklungssystem arbeitest.
-2. Beachte die Regeln aus `AGENTS.md`.
-3. Prüfe den Stand aus `TASKS.md` (inkl. letztem Checkpoint).
-4. Lies bei Bedarf `ARCHITECTURE.md`, `DECISIONS.md`, `INFRASTRUCTURE.md`.
-5. Prüfe „Bekannte Fallstricke“ in `AGENTS.md`, relevante `DECISIONS.md`-Einträge und vorhandene gelernte Skills auf einschlägige Lehren.
-6. Analysiere nur die relevanten Quellcodedateien.
-7. Ermittle Abhängigkeiten und Auswirkungen.
+1. Verify you are in the right project on the development system.
+2. Follow the rules in `AGENTS.md`.
+3. Check the state in `TASKS.md` (including latest checkpoint).
+4. As needed read `ARCHITECTURE.md`, `DECISIONS.md`, `INFRASTRUCTURE.md`.
+5. Check "Known Pitfalls" in `AGENTS.md`, relevant `DECISIONS.md` entries, and existing learned skills for applicable lessons.
+6. Analyze only the relevant source files.
+7. Determine dependencies and impacts.
 
-### PHASE B – ÄNDERUNG PLANEN
+### PHASE B – PLAN CHANGE
 
-1. Gewünschtes Ergebnis verstehen.
-2. Betroffene Komponenten identifizieren.
-3. Bestehende Funktionen und Abhängigkeiten prüfen.
-4. Gezielte Änderung wählen.
-5. Bei risikoreichen Änderungen Sicherung einplanen und Plan zur Zustimmung vorlegen.
+1. Understand the desired result.
+2. Identify affected components.
+3. Check existing functions and dependencies.
+4. Choose a targeted change.
+5. For risky changes, plan a backup and present the plan for approval.
 
-### PHASE C – IMPLEMENTIERUNG
+### PHASE C – IMPLEMENTATION
 
-Programmiere ausschließlich auf dem Entwicklungssystem. Achte auf bestehende Struktur, Technologien, Schnittstellen, Kompatibilität, Fehlerbehandlung, Sicherheit und wartbaren Code. Vermeide unnötige Komplettumbauten.
+Code only on the development system. Respect existing structure, technologies, interfaces, compatibility, error handling, security, and maintainable code. Avoid unnecessary rewrites.
 
 ### PHASE D – TESTS
 
-- Entwicklungssystem: Codeprüfungen, automatisierte Tests, lokale Funktionstests, Build-Prüfungen (Befehle aus `AGENTS.md`).
-- Testsysteme (falls vorhanden): plattformspezifische Funktions- und Kompatibilitätstests.
-- Server-/Hosting-Umgebung (falls vorhanden): serverseitige Diagnosen, Prüfung beauftragter Bereitstellungen, Webserver-/Updatefunktionen.
+- Development system: code checks, automated tests, local functional tests, build checks (commands from `AGENTS.md`).
+- Test systems (if present): platform-specific functional and compatibility tests.
+- Server/hosting environment (if present): server-side diagnostics, verification of authorized deployments, web server/update functions.
 
-Wenn Tests nicht durchgeführt werden können, dokumentiere das ausdrücklich. Behaupte niemals einen erfolgreichen Test, der nicht stattgefunden hat.
+If tests cannot be run, document this explicitly. Never claim a successful test that did not happen.
 
-### PHASE E – DOKUMENTATION AKTUALISIEREN
+### PHASE E – UPDATE DOCUMENTATION
 
-1. `TASKS.md` aktualisieren.
-2. Wesentliche Änderungen dokumentieren.
-3. `ARCHITECTURE.md` bei Architekturänderungen aktualisieren.
-4. `DECISIONS.md` bei relevanten Entscheidungen ergänzen.
-5. `DEPLOYMENT.md` bei Änderungen am Updateprozess aktualisieren.
-6. Offene Fehler festhalten.
-7. Genutzte Skills im Abschlussbericht nennen; installierte Skills in `AGENTS.md` unter `## Skills` eintragen.
-8. Bei App-Releases `CHANGE.md` (funktionale Änderungen) und `RELEASES.md` (Build/Test/Deployment/Rollback) aktualisieren; keine technischen Details in `CHANGE.md` duplizieren.
+1. Update `TASKS.md`.
+2. Document significant changes.
+3. Update `ARCHITECTURE.md` on architecture changes.
+4. Add to `DECISIONS.md` for relevant decisions.
+5. Update `DEPLOYMENT.md` on update-process changes.
+6. Record open bugs.
+7. Name used skills in the final report; record installed skills in `AGENTS.md` under `## Skills`.
+8. On app releases update `CHANGE.md` (functional changes) and `RELEASES.md` (build/test/deployment/rollback); do not duplicate technical details in `CHANGE.md`.
 
-### PHASE F – ABSCHLUSSBERICHT
+### PHASE F – FINAL REPORT
 
-Kurz und verständlich: Was wurde geändert? Welche Dateien? Welche Tests? Funktioniert es? Offene Probleme? Neue Version erstellt/bereitgestellt? Welche Skills wurden genutzt oder installiert (Name, Zweck)? Welche dauerhaften Lehren wurden dokumentiert (oder keine)? Unterscheide eindeutig zwischen entwickelt, getestet und produktiv bereitgestellt.
+Brief and clear: What changed? Which files? Which tests? Does it work? Open issues? New version created/released? Which skills were used or installed (name, purpose)? Which durable lessons were documented (or none)? Clearly distinguish developed, tested, and released.
 
-### PHASE G – LERNEN (LERNSCHLEIFE)
+### PHASE G – LEARNING (LEARNING LOOP)
 
-Kurzfassung (Details in `references/LEARNING.md`): Nach jedem nicht-trivialen Auftrag drei Fragen beantworten:
+Summary (details in `references/LEARNING.md`): after every non-trivial task (including failures/aborts) answer three questions:
 
-1. Was war überraschend oder wiederverwendbar (Technik, Befehl, Fix, Stolperstein)?
-2. War etwas in den Projektdateien falsch, veraltet oder unvollständig?
-3. Gehört das dauerhaft ins Projektgedächtnis oder nur nach `SCRATCH.md` (oder nirgendwohin)?
+1. What was surprising or reusable (technique, command, fix, pitfall)?
+2. Was anything in the project files wrong, outdated, or incomplete?
+3. Does this belong permanently in project memory or only in `SCRATCH.md` (or nowhere)?
 
-Nur verifizierte, belegbare Lehren eintragen; nichts Dauerhaftes gefunden → ausdrücklich „keine dauerhafte Lehre“ vermerken.
+Record only verified, evidence-backed lessons; if nothing durable was found, explicitly note "no durable lesson".
 
-## 3a. Statusübergänge und Testbelege
+## 3a. Status Transitions and Test Evidence
 
-Aufgabenstatus: `pending`, `in_progress`, `blocked`, `interrupted`, `review`, `done`. Testbelege strukturiert erfassen: Testbefehl, Umgebung, Datum, Exit-Code, Ergebnis; nicht ausgeführte Tests ausdrücklich als „nicht ausgeführt“ kennzeichnen.
+Task statuses: `pending`, `in_progress`, `blocked`, `interrupted`, `review`, `done`. Record test evidence structurally: test command, environment, date, exit code, result; mark non-executed tests explicitly as "not run".
 
-## 4. Checkpoint-Format für lange Aufgaben
+## 4. Checkpoint Format for Long Tasks
 
-Nach jedem größeren Meilenstein in `TASKS.md`:
+After each major milestone write to `TASKS.md`:
 
-- **Ziel:** <...>
-- **Erledigt:** <...>
-- **Offen:** <...>
-- **Nächster Schritt:** <...>
+- **Goal:** <...>
+- **Done:** <...>
+- **Open:** <...>
+- **Next step:** <...>
 - **Blocker:** <...>
-- **Berührte Dateien:** <...>
+- **Files touched:** <...>
 
-Kurzlebige Notizen gehören nicht ins Projektgedächtnis, sondern in `SCRATCH.md`.
+Ephemeral notes do not belong in project memory; put them in `SCRATCH.md`.
 
 ## 5. Definition of Done
 
-Eine Aufgabe ist erst abgeschlossen, wenn:
+A task is complete only when:
 
-- die Änderung implementiert ist,
-- passende Tests/Prüfungen ausgeführt und mit Ergebnis belegt sind (oder die Nicht-Durchführbarkeit dokumentiert ist),
-- relevante Projektgedächtnisdateien aktualisiert sind,
-- der Lernschritt (Phase G) ausgeführt und eine dauerhafte Lehre eingetragen oder ausdrücklich „keine dauerhafte Lehre“ vermerkt wurde,
-- der Abschlussbericht eine klare Unterscheidung zwischen entwickelt, getestet und bereitgestellt enthält.
+- the change is implemented,
+- suitable tests/checks have been executed and evidenced (or non-executability documented),
+- relevant project memory files are updated,
+- the learning step (Phase G) is done and a durable lesson added or explicitly "no durable lesson" noted,
+- the final report clearly distinguishes developed, tested, and released.
 
-## 6. Kontinuität, Kompression und Token-Budget
+## 6. Continuity, Compaction, and Token Budget
 
-Vor absehbarem Kontextverlust: wichtige Erkenntnisse sichern, Aufgabenstand aktualisieren, offene Probleme und Architekturentscheidungen dokumentieren, nächste Schritte festhalten.
+Before foreseeable context loss: save key findings, update task state, document open issues and architecture decisions, record next steps.
 
-Nach einer Komprimierung oder einem Session-Reset: Startkarte, Projekt-`AGENTS.md`, `TASKS.md` und letzten Checkpoint neu laden; tatsächlichen Quellcode prüfen; Situation rekonstruieren; erst dann weiterarbeiten. Nimm nicht an, dass eine Zusammenfassung alle technischen Details enthält.
+After compaction or session reset: reload start card, project `AGENTS.md`, `TASKS.md`, and latest checkpoint; inspect actual source code; reconstruct the situation; only then continue. Never assume a summary contains all technical details.
 
-Effizienzregeln:
+Efficiency rules:
 
-1. Lies nur relevante Quellcodedateien.
-2. Lade nicht bei jedem Bugfix die gesamte Architektur.
-3. Start-Lesereihenfolge mit Token-Budget: Startkarte + Projekt-`AGENTS.md` + `TASKS.md` immer; Referenzen/Projektdoku nur bei Bedarf; Quellcode gezielt.
-4. Vermeide doppelte Dokumentation.
-5. Keine vollständigen Chatprotokolle als Projektgedächtnis.
-6. Abgeschlossene Aufgaben bei Bedarf archivieren; veraltete Angaben kontrolliert entfernen.
-7. Korrekte Implementierungen haben Vorrang vor reinem Token-Sparen.
+1. Read only relevant source files.
+2. Do not reload the entire architecture for every bug fix.
+3. Start read order with token budget: start card + project `AGENTS.md` + `TASKS.md` always; references/project docs as needed; source code targeted.
+4. Avoid duplicate documentation.
+5. No full chat logs as project memory.
+6. Archive completed tasks as needed; remove outdated details in a controlled way.
+7. Correct implementations take priority over pure token saving.

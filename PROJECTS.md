@@ -1,14 +1,14 @@
-# PROJECTS.md – Projekt-Registry (Multi-Projekt-Workspace)
+# PROJECTS.md – Project Registry (Multi-Project Workspace)
 
-Nutze diese Datei nur, wenn ein Agent bewusst mehrere Projekte betreut. Empfohlen ist ein eigener OpenClaw-Agent/Workspace pro Projekt; bei genau einem Projekt genügt die Startkarte in der Workspace-`AGENTS.md`.
+Use this file only when one agent intentionally manages multiple projects. One dedicated OpenClaw agent/workspace per project is recommended; for a single project the start card in workspace `AGENTS.md` is sufficient.
 
-| Projekt | Pfad | Workspace/Agent | Status | Zuletzt bearbeitet |
+| Project | Path | Workspace/Agent | Status | Last modified |
 |---|---|---|---|---|
-| <Projektname> | <absoluter Pfad> | <Agent/Workspace> | aktiv/pausiert/archiviert | <YYYY-MM-DD> |
+| <Project name> | <absolute path> | <Agent/Workspace> | active/paused/archived | <YYYY-MM-DD> |
 
-## Regeln
+## Rules
 
-- Vor jeder Aufgabe prüfen, welches Projekt gemeint ist. Bei Unklarheit fragen, nicht raten.
-- Der Eintrag verweist nur; die verbindlichen Regeln und das Projektgedächtnis liegen im jeweiligen Projektordner.
-- Neue Projekte ergänzen, archivierte markieren statt löschen.
-- Keine Geheimnisse oder Zugangsdaten eintragen.
+- Verify which project is meant before every task. If unclear, ask instead of guessing.
+- Entries only reference projects; binding rules and project memory live in each project folder.
+- Add new projects; mark archived projects instead of deleting them.
+- No secrets or credentials in this file.

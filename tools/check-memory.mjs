@@ -90,7 +90,7 @@ for (const f of requiredFiles) {
 // 1b. Required sections (localized-tolerant keywords)
 const sectionGroups = {
   "AGENTS.md": [/projekt|project/i, /system|rolle|role/i, /build|test/i, /regel|rule/i, /start/i],
-  "PROJECT.md": [/project|projekt/i, /ziel|goal|zweck|overview|übersicht/i],
+  "PROJECT.md": [/project/i, /goal|purpose|overview/i],
   "ARCHITECTURE.md": [/architektur|architecture|aufbau|module/i],
   "INFRASTRUCTURE.md": [/system|infra/i],
   "TASKS.md": [/aufgabe|task/i, /bug/i],
@@ -247,7 +247,7 @@ if (fm) {
 // 3. Placeholders in project memory docs (warning)
 let placeholderCount = 0;
 for (const f of Object.keys(contents)) {
-  const matches = contents[f].match(/<[A-Za-zÄÖÜäöüß0-9_]{1,40}>|<[.]{3}>/g);
+  const matches = contents[f].match(/<[A-Za-z0-9_]{1,40}>|<[.]{3}>/g);
   if (matches) placeholderCount += matches.length;
 }
 if (placeholderCount > 0) warn("placeholders", placeholderCount + " placeholder-like token(s) found in project memory docs");
@@ -298,7 +298,7 @@ for (const [f, limit] of [["AGENTS.md", 12288], ["TASKS.md", 12288], ["PROJECT.m
 
 // 6. Verification dates + T-001/decision ID checks
 if (contents["INFRASTRUCTURE.md"]) {
-  const re = /(?:Zuletzt verifiziert|Last verified)[^\n]*?(\d{4}-\d{2}-\d{2})/gi;
+  const re = /Last verified[^\n]*?(\d{4}-\d{2}-\d{2})/gi;
   let m, found = 0, stale = 0, invalid = 0, future = 0;
   while ((m = re.exec(contents["INFRASTRUCTURE.md"])) !== null) {
     found++;
@@ -307,7 +307,7 @@ if (contents["INFRASTRUCTURE.md"]) {
     if (d < 0) future++;
     else if (d > 30) stale++;
   }
-  if (found === 0) warn("infrastructure-dates", "No 'Zuletzt verifiziert' dates found in INFRASTRUCTURE.md");
+  if (found === 0) warn("infrastructure-dates", "No 'Last verified' dates found in INFRASTRUCTURE.md");
   else if (invalid > 0) fail("infrastructure-dates", invalid + " invalid verification date(s) in INFRASTRUCTURE.md");
   else if (future > 0) fail("infrastructure-dates", future + " verification date(s) in INFRASTRUCTURE.md are in the future");
   else if (stale > 0) warn("infrastructure-dates", stale + " verification date(s) in INFRASTRUCTURE.md are older than 30 days");
@@ -455,7 +455,7 @@ if (workspaceDir) {
     else if (coreBody && blockMatch[2].trim() !== coreBody) fail("workspace", "Embedded CORE-RULES content does not match CORE-RULES.md (tampered or outdated)");
     else if (coreSha) pass("workspace", "Workspace start card embeds matching CORE-RULES content and hash");
     if (!wt.includes("# CORE-RULES")) fail("workspace", "Workspace AGENTS.md does not embed the full CORE-RULES content");
-    if (!/Sitzungsstart|Startkarte|startup/i.test(wt)) warn("workspace", "Workspace AGENTS.md has no obvious start-card / startup-check section");
+    if (!/session-start|start card|startup/i.test(wt)) warn("workspace", "Workspace AGENTS.md has no obvious start-card / startup-check section");
     if (!/MASTER-PROMPT\.md/i.test(wt)) warn("workspace", "Workspace AGENTS.md has no explicit reference to MASTER-PROMPT.md");
     const bootPath = path.join(wsDir, "BOOTSTRAP.md");
     if (fs.existsSync(bootPath)) {

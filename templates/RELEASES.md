@@ -1,17 +1,17 @@
-# RELEASES.md – <Projektname>
+# RELEASES.md – <Project name>
 
-Technische Release-Historie mit Build-, Test-, Deployment- und Rollback-Informationen für veröffentlichte Versionen. Die dauerhaften Verfahren stehen in `DEPLOYMENT.md`; nutzerorientierte Änderungen in `CHANGE.md`.
+Technical release history with build, test, deployment, and rollback information for released versions. Permanent procedures live in `DEPLOYMENT.md`; user-facing changes in `CHANGE.md`.
 
-Vor dem ersten Release bleibt nur der `Unreleased`-Block mit Status `unpublished` bestehen. Beim Release in `## [x.y.z] – YYYY-MM-DD` umbenennen, Status auf `prepared`/`deployed` setzen und oben einen neuen `Unreleased`-Block anlegen.
+Before the first release, keep only the `Unreleased` block with status `unpublished`. On release, rename it to `## [x.y.z] – YYYY-MM-DD`, set status to `prepared`/`deployed`, and add a new `Unreleased` block above.
 
 ## [Unreleased]
 
 - **Status:** unpublished
-- **Aufgabenbezug:** <... oder „–“>
-- **Build/Artefakt:** <... oder „–“>
-- **Tests:** <... oder „–“>
-- **Deployment:** <... oder „–“>
-- **Backup/Restore-Test:** <... oder „–“>
-- **Migrationen/Breaking Changes:** <... oder „–“>
-- **Rollback:** <... oder „–“>
-- **Bekannte Probleme/Nacharbeiten:** <... oder „–“>
+- **Task reference:** <... or "–">
+- **Build/artifact:** <... or "–">
+- **Tests:** <... or "–">
+- **Deployment:** <... or "–">
+- **Backup/restore test:** <... or "–">
+- **Migrations/breaking changes:** <... or "–">
+- **Rollback:** <... or "–">
+- **Known issues/follow-ups:** <... or "–">
